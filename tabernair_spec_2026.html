@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TABERNAIR-SPEC-2026 | Open BIPV Facade Tender Standard (DIN 18516-1 VHF)</title>
+<style>
+  :root {
+    --bg: #0A0D12;
+    --surface: #12161F;
+    --surface-2: #181E2A;
+    --border: #252D3D;
+    --border-strong: #374359;
+    --brass: #C5A059;
+    --brass-dim: rgba(197, 160, 89, 0.14);
+    --brass-border: rgba(197, 160, 89, 0.42);
+    --text: #EEF1F6;
+    --text-muted: #9AA5B8;
+    --text-dim: #737F94;
+    --ok: #58B88B;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  body.light-mode {
+    --bg: #F6F7F9;
+    --surface: #FFFFFF;
+    --surface-2: #F0F2F6;
+    --border: #D8DEE8;
+    --border-strong: #B8C2D1;
+    --brass: #8E6D28;
+    --brass-dim: rgba(142, 109, 40, 0.10);
+    --brass-border: rgba(142, 109, 40, 0.42);
+    --text: #111622;
+    --text-muted: #424E63;
+    --text-dim: #66738A;
+    --ok: #1D7A4F;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    line-height: 1.58;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  header.hero {
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(197,160,89,0.06) 0%, rgba(11,13,17,0) 100%);
+    padding: 36px 0 28px;
+  }
+  .eyebrow-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--brass);
+    background: var(--brass-dim);
+    border: 1px solid var(--brass-border);
+    padding: 5px 11px;
+    border-radius: 4px;
+  }
+  .meta-line {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  h1 {
+    margin: 0 0 12px;
+    font-size: clamp(26px, 3.6vw, 40px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+  .subtitle {
+    margin: 0 0 22px;
+    max-width: 840px;
+    color: var(--text-muted);
+    font-size: 16px;
+  }
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 14px;
+  }
+  .kpi-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-dim);
+    margin-bottom: 4px;
+  }
+  .kpi-val {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 0;
+  }
+  .toolbar-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .control-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .group-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-dim);
+    margin-right: 4px;
+  }
+  .segmented {
+    display: inline-flex;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px;
+    gap: 3px;
+    flex-wrap: wrap;
+  }
+  .seg-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 6px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .seg-btn:hover { color: var(--text); }
+  .seg-btn.active {
+    background: var(--brass);
+    color: #0B0D11;
+    font-weight: 700;
+  }
+  .action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 22px 0 18px;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .sel-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .sel-count {
+    font-family: var(--font-mono);
+    color: var(--brass);
+    font-weight: 700;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text);
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .btn:hover { border-color: var(--brass); }
+  .btn-primary {
+    background: var(--brass);
+    color: #0B0D11;
+    border-color: var(--brass);
+  }
+  .btn-primary:hover { filter: brightness(1.06); }
+  .btn-sm {
+    padding: 5px 10px;
+    font-size: 12px;
+    font-family: var(--font-mono);
+  }
+  .positions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .pos-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 22px;
+    transition: border-color 0.15s;
+  }
+  .pos-card.selected {
+    border-color: var(--brass-border);
+  }
+  .pos-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+  .pos-title-wrap {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+  }
+  .pos-check {
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    accent-color: var(--brass);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .pos-id {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--brass);
+    background: var(--brass-dim);
+    border: 1px solid var(--brass-border);
+    padding: 2px 8px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-bottom: 6px;
+  }
+  .pos-title {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.3;
+    font-weight: 650;
+    color: var(--text);
+  }
+  .pos-meta-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: flex-end;
+    flex-shrink: 0;
+  }
+  .pill {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .pos-body {
+    padding-left: 30px;
+  }
+  .pos-body p {
+    margin: 0 0 10px;
+    font-size: 14.5px;
+    color: var(--text);
+  }
+  .pos-standards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 12px 0;
+  }
+  .std-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 2px 7px;
+    border-radius: 3px;
+  }
+  .jurisdiction-box {
+    margin-top: 12px;
+    padding: 11px 14px;
+    border-radius: 6px;
+    background: var(--brass-dim);
+    border-left: 3px solid var(--brass);
+    font-size: 13.5px;
+    color: var(--text);
+  }
+  .jurisdiction-box strong {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--brass);
+    display: block;
+    margin-bottom: 3px;
+  }
+  .verif-box {
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .verif-box strong {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text);
+    margin-right: 6px;
+  }
+  .colophon {
+    border-top: 1px solid var(--border);
+    padding: 28px 0 48px;
+    margin-top: 24px;
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+  .colophon-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 24px;
+  }
+  .colophon h3 {
+    margin: 0 0 8px;
+    font-size: 13px;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--brass);
+  }
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: var(--ok);
+    color: #08150F;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 10px 16px;
+    border-radius: 6px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity 0.2s, transform 0.2s;
+    z-index: 50;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  @media (max-width: 860px) {
+    .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .colophon-grid { grid-template-columns: 1fr; }
+    .pos-head { flex-direction: column; }
+    .pos-meta-right { justify-content: flex-start; padding-left: 30px; }
+  }
+  @media (max-width: 520px) {
+    .container { padding: 0 14px; }
+    .kpi-strip { grid-template-columns: 1fr; }
+    .pos-card { padding: 15px 14px; }
+    .pos-body { padding-left: 0; }
+    .pos-meta-right { padding-left: 0; }
+  }
+  @media print {
+    :root, body.light-mode {
+      --bg: #FFFFFF;
+      --surface: #FFFFFF;
+      --surface-2: #F5F6F8;
+      --border: #CBD2DE;
+      --brass: #7A5B1A;
+      --brass-dim: #FBF7EE;
+      --brass-border: #C5A059;
+      --text: #0F1420;
+      --text-muted: #3A4558;
+      --text-dim: #5A667A;
+    }
+    .toolbar, .action-bar, .pos-check, .toast { display: none !important; }
+    .pos-card { break-inside: avoid; page-break-inside: avoid; }
+    .pos-body { padding-left: 0; }
+  }
+
+  .tvs-ruler{position:fixed;left:10px;top:0;bottom:0;width:1px;background:#C5A059;opacity:.75;z-index:50;pointer-events:none}
+  .tvs-ruler span{position:absolute;left:5px;font:600 9px/1 ui-monospace,Menlo,Consolas,monospace;color:#C5A059;white-space:nowrap;letter-spacing:.06em}
+  .tvs-ruler span::before{content:"";position:absolute;left:-9px;top:4px;width:7px;height:1px;background:#C5A059}
+  .tvs-stamp{position:absolute;top:14px;right:18px;display:flex;align-items:center;gap:8px;z-index:60;pointer-events:none;font:600 10px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;color:#C5A059}
+  .tvs-mark{display:flex;gap:2px;height:22px}.tvs-mark i{display:block;width:3px;height:100%;border-radius:1px}
+  .tvs-stamp-text{border:1px solid #C5A059;padding:4px 7px}
+  body{position:relative}
+  @media (max-width: 900px){.tvs-stamp,.tvs-ruler{display:none}}
+  @media print{.tvs-ruler,.tvs-stamp{display:none}}
+</style>
+</head>
+<body>
+<div class="tvs-ruler" aria-hidden="true"><span style="bottom:12px">0 m</span><span style="bottom:40%">13 m GK4/5</span><span style="bottom:66%">22 m HR</span><span style="top:10px">50 yr</span></div><div class="tvs-stamp" aria-hidden="true"><span class="tvs-mark" aria-hidden="true"><i style="background:#C5A059"></i><i style="background:#4CB8D4"></i><i style="background:#2A3140"></i><i style="background:#E05A47"></i></span><span class="tvs-stamp-text">TABERNAIR · PLATE 02 · SPEC-2026 · ERLANGEN</span></div>
+  <header class="hero">
+    <div class="container">
+      <div class="eyebrow-row">
+        <span class="badge">TABERNAIR-SPEC-2026 | EDITION 1.0 | CC BY 4.0</span>
+        <span class="meta-line" id="metaLine">Author: Dr Martin Stephen | DIN 18516-1 VHF / VOB/C DIN 18351</span>
+      </div>
+      <h1 id="heroTitle">Offener Leistungsstandard für vorgehängte hinterlüftete PV-Fassaden</h1>
+      <p class="subtitle" id="heroSubtitle">Herstellerneutrale, kopierbare Ausschreibungstexte (Positionen 01.01 bis 01.08) für brandschutztechnisch abgeschottete, hinterlüftete und über 30 bis 50 Jahre herstellerunabhängig austauschbare BIPV-Fassaden nach DIN 18516-1 VHF, VOB/C DIN 18351 und EPBD Artikel 10.</p>
+      <div class="kpi-strip">
+        <div class="kpi-card">
+          <div class="kpi-label" id="kpi1Label">Referenzrahmen</div>
+          <div class="kpi-val">DIN 18516-1 VHF / DIN 18351</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" id="kpi2Label">Leistungspositionen</div>
+          <div class="kpi-val" id="kpi2Val">01.01 bis 01.08 (KG 335)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" id="kpi3Label">Einsatzländer</div>
+          <div class="kpi-val">DE / CH / AT / UK / EU</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" id="kpi4Label">Offene Lizenz</div>
+          <div class="kpi-val">CC BY 4.0 (Vendor-Neutral)</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="toolbar" aria-label="Specification controls">
+    <div class="container toolbar-grid">
+      <div class="control-group">
+        <span class="group-label" id="lblLang">Sprache</span>
+        <div class="segmented" role="group" aria-label="Language">
+          <button type="button" class="seg-btn active" data-lang="de">DE (VOB/C DIN 18351)</button>
+          <button type="button" class="seg-btn" data-lang="en">EN (NBS / EPBD Art. 10)</button>
+        </div>
+      </div>
+      <div class="control-group">
+        <span class="group-label" id="lblJuris">Rechtsraum</span>
+        <div class="segmented" role="group" aria-label="Jurisdiction">
+          <button type="button" class="seg-btn active" data-jur="DE">DE · MVV TB / DIN 4102-20</button>
+          <button type="button" class="seg-btn" data-jur="CH">CH · VKF</button>
+          <button type="button" class="seg-btn" data-jur="AT">AT · OIB RL 2</button>
+          <button type="button" class="seg-btn" data-jur="UK">UK · BS 8414-2</button>
+          <button type="button" class="seg-btn" data-jur="EU">EU · EPBD Art. 10</button>
+        </div>
+      </div>
+      <div class="control-group">
+        <button type="button" class="btn btn-sm" id="btnTheme">Print View</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="action-bar" aria-label="Export and copy actions">
+      <div class="sel-controls">
+        <span><span class="sel-count" id="selCount">8 / 8</span> <span id="selLabel">Positionen ausgewählt</span></span>
+        <button type="button" class="btn btn-sm" id="btnAll">Alle</button>
+        <button type="button" class="btn btn-sm" id="btnCore">Kern-VHF (01.01-01.04)</button>
+      </div>
+      <div class="control-group">
+        <button type="button" class="btn btn-primary" id="btnCopy">Copy Selected Clauses</button>
+        <button type="button" class="btn" id="btnX81">GAEB DA81 (.X81)</button>
+        <button type="button" class="btn" id="btnXml">GAEB-XML (.xml)</button>
+        <button type="button" class="btn" id="btnPrint">Print / Save Spec PDF</button>
+      </div>
+    </section>
+
+    <section class="positions-list" id="positionsList" aria-label="Reference tender positions"></section>
+
+    <footer class="colophon">
+      <div class="colophon-grid">
+        <div>
+          <h3 id="colAuthHead">Herausgeber, Autor und Lizenz</h3>
+          <p id="colAuthText"><strong>Autor:</strong> Dr Martin Stephen<br><strong>Herausgeber:</strong> Tabernair UG (haftungsbeschränkt), Möhrendorfer Straße 22a, 91056 Erlangen, Germany, Amtsgericht Fürth HRB 22821, USt-IdNr. DE479090841<br><strong>Lizenz:</strong> CC BY 4.0 (Open Performance Specification)</p>
+        </div>
+        <div>
+          <h3 id="colDiscHead">Status- und Ingenieurhinweis</h3>
+          <p id="colDiscText">Tabernair UG befindet sich derzeit in der Vorprüfungsphase. Es gibt noch keinen physischen Aufbau und noch keine Testergebnisse. TABERNAIR-SPEC-2026 ist eine freiwillige, herstellerneutrale Muster-Leistungsbeschreibung (kein amtliches Regelwerk von DIN, CEN, VOB oder DIBt) (CC BY 4.0) und ersetzt weder eine objektspezifische Tragwerksplanung noch einen bauaufsichtlichen Brandschutznachweis (ZiE / vBG / aBG) oder Großbrandprüfzeugnisse (DIN 4102-20 / BS 8414 / SP Fire 105 / VKF). Soweit nationale Normen genannt sind, gelten gleichwertige europäische oder nationale Nachweise (oder gleichwertig gemäß § 7 Abs. 2 VOB/A / Art. 42 RL 2014/24/EU).</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function() {
+  const POSITIONS = [{"id":"01.01","rNoPart":"01","unitDe":"m2","unitEn":"m2","qtyDefault":"1000.000","costGroup":"DIN 276 KG 335 / VOB/C DIN 18351","standards":["DIN 18516-1","VOB/C DIN 18351","EN 13501-1","EN 1991-1-4"],"titleDe":"Nichtbrennbare Primär- und Sekundär-Unterkonstruktion (DIN 18516-1 VHF)","titleEn":"Non-Combustible Primary and Secondary Substructure (DIN 18516-1 VHF)","shortDe":"Unterkonstruktion DIN 18516-1 VHF, Klasse A1/A2-s1,d0, 50 Jahre Nutzungsdauer","shortEn":"Ventilated rainscreen substructure, Class A1/A2-s1,d0, 50-year design life","clauseDe":["Liefern und fachgerechtes Montieren einer nichtbrennbaren Primär- und Sekundär-Unterkonstruktion für eine vorgehängte hinterlüftete Fassade (DIN 18516-1 VHF) mit integrierter Photovoltaik-Bekleidung gemäß VOB/C DIN 18351.","Sämtliche tragenden Metallkomponenten, Wandkonsolen, Verankerungsmittel und Profilträger sind mindestens in Baustoffklasse A1 (hilfsweise A2-s1,d0 für thermische Trennelemente gemäß EN 13501-1) auszuführen.","Die statische Bemessung erfolgt objektbezogen nach EN 1991-1-4 (Eurocode 1, Windlasten einschließlich Eck- und Randzonen-Sogspitzen), Eigengewicht der PV-Bekleidung sowie Zwängungsfreiheit bei thermischer Längenänderung über eine geplante Nutzungsdauer der Unterkonstruktion von mindestens 50 Jahren.","Korrosionsschutz und Werkstoffpaarung sind gemäß den örtlichen Expositionsklassen so auszulegen, dass Kontaktkorrosion dauerhaft ausgeschlossen wird."],"clauseEn":["Supply and install a non-combustible primary and secondary metallic substructure for a ventilated rainscreen facade (DIN 18516-1 VHF) carrying building-integrated photovoltaic cladding.","All load-bearing brackets, anchors, vertical rails, and module support members shall achieve reaction-to-fire classification A1 (or A2-s1,d0 for thermal isolator pads in accordance with EN 13501-1).","Structural sizing shall be verified project-specifically to EN 1991-1-4 (Eurocode 1 wind actions including corner and edge suction zones), dead load of the active cladding, and unrestricted thermal expansion over a minimum 50-year substructure service life.","Material selection and galvanic isolation shall prevent bimetallic corrosion across the full local atmospheric exposure class."],"verificationDe":"Vorlage einer geprüften objektspezifischen Typen- oder Einzelstatik nach EN 1991-1-4, Baustoffklassennachweise nach EN 13501-1 sowie Korrosionsschutznachweis vor Ausführungsbeginn.","verificationEn":"Submission of project-specific structural calculations to EN 1991-1-4, EN 13501-1 material certificates, and corrosion durability documentation prior to fabrication.","jurisdictions":{"DE":{"de":"DE (MVV TB): Verankerung in tragendem Untergrund nach ETA / abZ; Bemessung gemäß DIN 18516-1 und EN 1991-1-4/NA.","en":"DE (MVV TB): Structural fixings with ETA / abZ approval; design per DIN 18516-1 and EN 1991-1-4/NA."},"CH":{"de":"CH (VKF): Nichtbrennbare Unterkonstruktion RF1 für Gebäude mittlerer Höhe und Hochhäuser gemäß VKF Brandschutznorm.","en":"CH (VKF): Non-combustible RF1 substructure required for medium-rise and high-rise buildings under VKF fire regulations."},"AT":{"de":"AT (OIB RL 2): Ausführung mindestens A2 für Gebäudeklassen 4 und 5 gemäß OIB-Richtlinie 2.","en":"AT (OIB RL 2): Minimum Class A2 substructure for Building Classes 4 and 5 under OIB-Richtlinie 2."},"UK":{"de":"UK (BS 8414-2): Nichtbrennbare Unterkonstruktion A1/A2-s1,d0 für relevante Gebäude nach Building Regulations Approved Document B.","en":"UK (BS 8414-2): Non-combustible A1/A2-s1,d0 substructure aligned with Building Regulations Approved Document B."},"EU":{"de":"EU (EPBD Art. 10): Dauerhafte 50-Jahre-Trägerstruktur als Grundlage für mehrzyklische Solarnutzung der Gebäudehuelle.","en":"EU (EPBD Art. 10): Durable 50-year carrier structure enabling multi-cycle solar deployment on the building envelope."}}},{"id":"01.02","rNoPart":"02","unitDe":"m2","unitEn":"m2","qtyDefault":"1000.000","costGroup":"DIN 276 KG 335 / DIN 18516-1","standards":["DIN 18516-1","VOB/C DIN 18351","EN 50583-1/-2"],"titleDe":"Definierter Hinterlüftungsraum und thermische Konvektionsführung","titleEn":"Defined Ventilated Air Gap and Passive Thermal Convection Continuity","shortDe":"Durchgängiger Hinterlüftungsspalt zur passiven Modulkühlung und Feuchteabfuhr","shortEn":"Continuous rear ventilation gap for passive PV cooling and moisture control","clauseDe":["Herstellen eines normgerechten, durchgehend wirksamen Hinterlüftungsraums (Hinterlüftungsspalt) zwischen der nichtbrennbaren Wärmedämmung und der Rückseite der PV-Bekleidung gemäß DIN 18516-1.","Die Geometrie der Zuluft- und Abluftöffnungen an Sockel, Sturz, Brüstung und Attika sowie der freie Querschnitt im Hinterlüftungsspalt sind so auszubilden, dass im Normalbetrieb eine ungehinderte passive Konvektionsströmung stattfindet.","Die passive Luftführung muss zwei bauphysikalische Leistungsziele gleichzeitig erfüllen: erstens Abfuhr von Bau- und Diffusionsfeuchte zur Vermeidung von Kondensatbildung, zweitens Begrenzung der Betriebstemperatur der PV-Module unter hoher Einstrahlung zur Sicherung des Jahresertrags und zur Vermeidung beschleunigter thermischer Alterung.","Dauerhafte Strömungshindernisse durch ungeschützte Kabelbündel, herabhängende Dämmstoffe oder nicht abgestimmte Querprofile im Hinterlüftungsraum sind unzulässig."],"clauseEn":["Form a continuous, unobstructed ventilated air gap (rear ventilation gap) between the non-combustible thermal insulation plane and the rear face of the photovoltaic cladding in accordance with DIN 18516-1.","Intake and exhaust free areas at plinth, lintel, spandrel, and parapet terminations shall maintain continuous passive buoyancy-driven convection during normal building operation.","The ventilated air gap shall satisfy two coupled building-physics objectives simultaneously: continuous evacuation of moisture to prevent interstitial condensation, and passive convective heat rejection from the rear of the PV modules to limit peak cell temperatures and preserve long-term yield.","Permanent airflow blockages caused by loose cable bundles, sagging insulation, or uncoordinated horizontal framing within the ventilated air gap are not permitted."],"verificationDe":"Nachweis der freien Lüftungsquerschnitte in Werk- und Montageplänen (Schnittzeichnungen Sockel, Geschossübergang, Attika) sowie bauphysikalischer Feuchteschutznachweis.","verificationEn":"Verification of free ventilation cross-sections in fabrication shop drawings (plinth, floor-slab, and parapet sections) together with hygrothermal moisture safety documentation.","jurisdictions":{"DE":{"de":"DE (DIN 18516-1): Einhaltung der Mindestquerschnitte für den Hinterlüftungsraum einschließlich Insektenschutz mit ausreichendem freiem Durchlass.","en":"DE (DIN 18516-1): Compliance with minimum rear ventilation gap cross-sections including perforated vermin guards with verified net free area."},"CH":{"de":"CH (VKF): Luftführung so planen, dass Brandschutzabschottungen die Normalbetriebs-Konvektion nicht dauerhaft unterbinden.","en":"CH (VKF): Design ventilation channel airflow so fire compartmentalisation measures do not permanently choke normal-operation convection."},"AT":{"de":"AT (OIB RL 2): Abstimmung der Lüftungsquerschnitte mit geschossweisen Brandschutzbarrieren im Hinterlüftungsspalt.","en":"AT (OIB RL 2): Coordinate ventilation channel free area with storey-level fire barriers inside the rear ventilation gap."},"UK":{"de":"UK (BS 8414-2): Dokumentation der offenen Lüftungsebene im Normalzustand bei gleichzeitig nachgewiesenem Abschluss im Brandfall.","en":"UK (BS 8414-2): Document open-state ventilation continuity alongside verified fire-state air-gap closure."},"EU":{"de":"EU (EPBD Art. 10): Nachvollziehbare Ertrags- und Temperaturannahmen für die Solarenergie-Potenzialbewertung des Gebäudes.","en":"EU (EPBD Art. 10): Transparent thermal and yield assumptions supporting building solar-readiness assessment."}}},{"id":"01.03","rNoPart":"03","unitDe":"m","unitEn":"m","qtyDefault":"250.000","costGroup":"DIN 276 KG 335 / Brandschutz","standards":["DIN 4102-20","MVV TB","EN 13501-1","VKF Brandschutznorm","OIB-Richtlinie 2","BS 8414-2"],"titleDe":"Brandschutzabschottung im Hinterlüftungsspalt (geschossweise Brandweiterleitung)","titleEn":"Air-Gap Fire Compartmentalisation in the Rear Ventilation Gap","shortDe":"Verhinderung geschossübergreifender Brandweiterleitung ohne Dauerblockade der Konvektion","shortEn":"Prevent vertical fire spread across storeys without blocking normal convection","clauseDe":["Liefern und Einbauen eines leistungsbezogenen Brandschutz-Abschottungssystems innerhalb des Hinterlüftungsspalts an allen gemäß Brandschutzkonzept erforderlichen horizontalen Geschoss- und vertikalen Brandabschnittsgrenzen.","Das System muss nachweislich verhindern, dass Feuer und heiße Brandgase über den Kamineffekt des Hinterlüftungsraums geschossübergreifend weitergeleitet werden, ohne die für den Normalbetrieb erforderliche Hinterlüftung dauerhaft zu blockieren.","Die Ausführung erfolgt herstellerneutral auf Basis prüfbarer Leistungsanforderungen: lückenloser Anschluss an den Rohbau und die nichtbrennbare Dämmebene, definierte Funktionssicherheit im Brandfall sowie revisionsfähige Dokumentation aller Abschottungsebenen.","Zulassungs- und Prüfstatus sind vor Auftragsvergabe offen darzulegen; sofern für die konkrete Systemkombination kein allgemeines bauaufsichtliches Prüfzeugnis oder keine allgemeine Bauartgenehmigung (aBG) vorliegt, ist der Nachweispfad über ein Großbrandprüfprogramm oder eine objektbezogene Zustimmung im Einzelfall (ZiE) vertraglich festzulegen."],"clauseEn":["Supply and install a performance-verified air-gap fire compartmentalisation system within the rear ventilation gap at all horizontal storey lines and vertical compartment boundaries designated by the project fire strategy.","The system shall demonstrably arrest vertical flame spread and hot-gas chimney propagation across the ventilated air gap under fire exposure, while preserving continuous passive ventilation during normal building operation.","Specification is strictly performance-based and vendor-neutral: continuous sealing to the structural substrate and non-combustible insulation plane, verified fire-state closure behaviour, and traceable as-built location records for every compartment line.","Approval and test status shall be disclosed transparently prior to contract award; where a general type approval (aBG) does not yet cover the specific system assembly, the formal verification pathway via full-scale fire testing or project-specific approval (ZiE) shall be agreed contractually."],"verificationDe":"Vorlage des anwendbaren bauaufsichtlichen Nachweises (Prüfbericht nach DIN 4102-20 / MVV TB, VKF, OIB-Richtlinie 2 oder BS 8414-2) bzw. verbindlicher Projekt-Nachweispfad (aBG / ZiE) abgestimmt mit dem Prüfsachverständigen für Brandschutz.","verificationEn":"Submission of applicable statutory fire test evidence (DIN 4102-20 / MVV TB, VKF, OIB-Richtlinie 2, or BS 8414-2) or a binding project approval pathway (aBG / ZiE) agreed with the building authority fire reviewer.","jurisdictions":{"DE":{"de":"DE (MVV TB / DIN 4102-20): Nachweis gegen Brandweiterleitung über den Hinterlüftungsspalt für Gebäudeklassen 4 und 5 sowie Sonderbauten; Abstimmung aBG / vBG / ZiE.","en":"DE (MVV TB / DIN 4102-20): Evidence preventing air-gap fire propagation for Building Classes 4 and 5 and special buildings; aBG / ZiE alignment."},"CH":{"de":"CH (VKF): Geschossweise Brandabschottung im Hohlraum nach VKF Brandschutznorm und VKF Brandschutzrichtlinie Verwendung von Baustoffen.","en":"CH (VKF): Storey-level air-gap fire compartmentalisation aligned with VKF fire regulations and material-use guidelines."},"AT":{"de":"AT (OIB RL 2): Nachweis der Begrenzung der Brandausbreitung an der Fassade für GK 4 und GK 5 gemäß OIB-Richtlinie 2.","en":"AT (OIB RL 2): Verification limiting external facade fire spread for Building Classes 4 and 5 under OIB-Richtlinie 2."},"UK":{"de":"UK (BS 8414-2): Systemnachweis für belüftete Fassaden mit fire barriers gemäß BS 8414-2 und Bewertungskriterien nach BR 135.","en":"UK (BS 8414-2): Full-scale system evidence for ventilated cladding assemblies with fire barriers per BS 8414-2 and BR 135 criteria."},"EU":{"de":"EU (EPBD Art. 10): Integration von Gebäudebrandschutz als Pflichtvoraussetzung für großflächige Fassaden-Photovoltaik im Bestand und Neubau.","en":"EU (EPBD Art. 10): Air-gap fire-compartmentalisation compliance as a mandatory prerequisite for large-scale facade PV in new and renovated buildings."}}},{"id":"01.04","rNoPart":"04","unitDe":"m2","unitEn":"m2","qtyDefault":"1000.000","costGroup":"DIN 276 KG 335 / BIPV-Bekleidung","standards":["IEC 61215","IEC 61730","EN 50583-1/-2","DIN 18516-1"],"titleDe":"Herstellerunabhängige Modulfeld-Aufnahme und zerstörungsfreie Front-Austauschbarkeit","titleEn":"Multi-Manufacturer Module Bay Interface and Non-Destructive Front Replaceability","shortDe":"Aufnahme zertifizierter PV-Module verschiedener Hersteller; Einzelfeldtausch über 30 bis 50 Jahre","shortEn":"Accepts certified PV modules from different manufacturers; single-bay swap over 30 to 50 years","clauseDe":["Ausbildung der Modulfeld-Aufnahme als offenes, herstellerunabhängiges Befestigungssystem, das zertifizierte Photovoltaik-Module verschiedener Hersteller nach IEC 61215, IEC 61730 und EN 50583-1/-2 sicher aufnehmen kann.","Die Konstruktion muss eine vollständige, zerstörungsfreie Front-Austauschbarkeit jedes einzelnen Modulfeldes ermöglichen, ohne benachbarte PV-Felder, angrenzende Blechbekleidungen oder die Primär-Unterkonstruktion rückbauen zu müssen.","Über eine Gebäudestandzeit von 30 bis 50 Jahren muss ein späteres Repowering oder ein Einzelmodultausch durch aktuell verfügbare, zertifizierte PV-Module anderer Hersteller ohne Eingriff in die tragende Primär-Unterkonstruktion technisch möglich bleiben (Ausschluss von Ein-Hersteller-Abhängigkeit).","Die mechanische Klemmung bzw. Halterung ist so auszuführen, dass Glasbruch, thermische Zwängungen und Punktlastspitzen auf die PV-Laminate vermieden werden."],"clauseEn":["Provide an open, vendor-neutral module mounting interface that accepts certified photovoltaic modules from different manufacturers conforming to IEC 61215, IEC 61730, and EN 50583-1/-2.","The assembly shall enable complete, non-destructive front-access replacement of any single module bay without dismantling adjacent photovoltaic bays, perimeter flashings, or the primary substructure.","Across a 30 to 50 year building service life, single-module replacement or full facade repowering using contemporary certified PV modules from different manufacturers shall remain technically feasible without altering the load-bearing primary substructure, eliminating single-vendor lock-in.","Mechanical retention shall accommodate laminate tolerances and differential thermal movement without inducing glass point-stress or premature seal degradation."],"verificationDe":"Nachweis der zertifizierten Modulprüfungen (IEC 61215, IEC 61730, EN 50583-1/-2), dokumentierte Montage- und Demontageanleitung für den Einzelfeldtausch von außen sowie Schnittstellenspezifikation der Modulfeld-Aufnahme.","verificationEn":"Submission of module certificates (IEC 61215, IEC 61730, EN 50583-1/-2), documented front-access single-bay removal and replacement procedure, and open mechanical interface tolerances.","jurisdictions":{"DE":{"de":"DE (MVV TB / EN 50583): Bauaufsichtliche Verwendbarkeit der PV-Glaselemente für vertikale Fassadenanwendung oberhalb 4 m Einbauhöhe beachten.","en":"DE (MVV TB / EN 50583): Observe statutory glass-safety requirements for vertical facade PV laminates installed above 4 m height."},"CH":{"de":"CH (VKF / EN 50583): Nachweis der Hagelwiderstandsklasse und mechanischen Befestigungssicherheit für den Schweizer Markt.","en":"CH (VKF / EN 50583): Document hail-resistance classification and mechanical retention safety for Swiss building projects."},"AT":{"de":"AT (OIB RL 2 / EN 50583): Nachweis der mechanischen Sicherheit gegen Herabfallen von Glasteilen im Normal- und Brandfall.","en":"AT (OIB RL 2 / EN 50583): Verify mechanical safety against falling glass fragments during normal use and fire exposure."},"UK":{"de":"UK (NBS / EN 50583): Nachweis der Wartbarkeit und sicheren Austauschbarkeit im Rahmen des Health and Safety File (CDM).","en":"UK (NBS / EN 50583): Document safe front-access maintenance and replacement procedures within the project Health and Safety File."},"EU":{"de":"EU (EPBD Art. 10): Zukunftssichere Austauschbarkeit sichert die Erfüllung langfristiger Gebäude-Dekarbonisierungspfade ohne Fassadenabriss.","en":"EU (EPBD Art. 10): Multi-manufacturer replaceability protects long-term building decarbonisation pathways without facade strip-out."}}},{"id":"01.05","rNoPart":"05","unitDe":"Psch","unitEn":"Item","qtyDefault":"1.000","costGroup":"DIN 276 KG 335 / KG 442","standards":["DIN VDE 0100-712","VDE-AR-E 2100-712","IEC 61730","EN 50583-1/-2"],"titleDe":"Elektrische Integration, Lichtbogenschutz und Brandschutz-Freischaltung","titleEn":"Electrical Integration, Arc-Fault Protection, and Fire-Service Isolation","shortDe":"DC-Leitungsführung außerhalb brennbarer Schichten und normgerechte Feuerwehr-Freischaltung","shortEn":"DC routing isolated from combustible layers with compliant firefighter shutdown","clauseDe":["Ausführung der gesamten DC-Verkabelung, Steckverbindungen, Strangführungen und Potentialausgleichsleiter innerhalb der vorgehängten hinterlüfteten Fassade unter strikter Trennung von brennbaren Baustoffen und unter Einhaltung geschützter Kabelführungszonen.","Die Gleichstrom-Leitungen sind mechanisch geschützt, zugentlastet, scheuerfrei und gegen Nagetier- sowie UV-Einwirkung dauerhaft gesichert zu verlegen, ohne den freien Querschnitt des Hinterlüftungsspalts unzulässig einzuengen.","Zur Beherrschung elektrischer Brandrisiken sind eine normgerechte Lichtbogenerkennung und -abschaltung sowie eine mit der örtlichen Feuerwehr abgestimmte Freischalteinrichtung nach DIN VDE 0100-712 (IEC 60364-7-712) sowie VDE-AR-E 2100-712 (bzw. dem jeweiligen nationalen Regelwerk) vorzusehen.","Steckverbinder sind ausschließlich typengleich und nach Herstellervorgabe des jeweiligen Steckverbinders zu verarbeiten; Mischverbindungen unterschiedlicher Steckverbinder-Fabrikate sind unzulässig."],"clauseEn":["Install all DC string cabling, connectors, containment, and equipotential bonding within the ventilated rainscreen assembly in dedicated protected routing zones strictly separated from any combustible building layers.","DC conductors shall be mechanically protected, strain-relieved, chafe-free, and UV-resistant without obstructing the required free area of the rear ventilation gap.","Electrical fire risk mitigation shall incorporate compliant arc-fault detection and interruption together with firefighter isolation and safe-voltage measures conforming to DIN VDE 0100-712 (IEC 60364-7-712) and VDE-AR-E 2100-712 (or the applicable national electrical installation and fire standard).","DC plug connectors shall be mated strictly within identical manufacturer product families; cross-mating connectors from different connector manufacturers is prohibited."],"verificationDe":"Vorlage von Strangplänen, DC-Kabelführungsplänen, Nachweis der elektrischen Installation nach DIN VDE 0100-712 sowie der Lichtbogenschutz- und Freischaltfunktion nach VDE-AR-E 2100-712 und Feuerwehr-Übersichtsplan vor Inbetriebnahme.","verificationEn":"Submission of string diagrams, DC routing drawings, electrical installation verification to DIN VDE 0100-712 (IEC 60364-7-712), arc-fault and firefighter isolation verification to VDE-AR-E 2100-712, and a fire-service schematic prior to commissioning.","jurisdictions":{"DE":{"de":"DE (DIN VDE 0100-712 / VDE-AR-E 2100-712): Normgerechte Maßnahmen zur Sicherstellung der elektrischen Sicherheit im Einsatzfall der Feuerwehr.","en":"DE (DIN VDE 0100-712 / VDE-AR-E 2100-712): Mandatory measures ensuring electrical safety for firefighting personnel during building emergencies."},"CH":{"de":"CH (VKF / NIN): Abstimmung mit VKF-Merkblatt Solaranlagen und Schweizer Niederspannungs-Installationsnorm (NIN).","en":"CH (VKF / NIN): Alignment with VKF Solar Systems guidance and Swiss Low-Voltage Installation Standard (NIN)."},"AT":{"de":"AT (OVE / OIB RL 2): Ausführung der DC-Sicherheit und Feuerwehr-Abschaltung nach österreichischen elektrotechnischen Vorschriften.","en":"AT (OVE / OIB RL 2): DC safety routing and firefighter isolation aligned with Austrian electrotechnical regulations."},"UK":{"de":"UK (BS 7671 / BS 8414-2): Einhaltung der Anforderungen an DC-Schutz, Beschilderung und sichere Feuerwehr-Freischaltung.","en":"UK (BS 7671 / BS 8414-2): Compliance with UK DC protection, labelling, and safe firefighter isolation requirements."},"EU":{"de":"EU (EPBD Art. 10): Sichere elektrische Gebäudeintegration einschließlich Schnittstelle zu Gebäudeautomation und Energiemanagement.","en":"EU (EPBD Art. 10): Safe electrical building integration including readiness for building energy management systems."}}},{"id":"01.06","rNoPart":"06","unitDe":"m2","unitEn":"m2","qtyDefault":"1000.000","costGroup":"DIN 276 KG 335 / Bauphysik & Umwelt","standards":["LAI-Hinweise Lichtimmissionen","EN 50583-1/-2"],"titleDe":"Blendgutachten- und Oberflächen-Anforderungen (Reflexionsbegrenzung)","titleEn":"Glare Assessment and Low-Reflection Surface Requirements","shortDe":"Reflexionsarme PV-Glasoberflächen und Blendbewertung nach LAI-Hinweisen","shortEn":"Low-glare PV glass surfaces and optical glare compliance assessment","clauseDe":["Auswahl und Ausführung der PV-Deckgläser mit reflexionsarmer bzw. satinierter oder strukturierter Oberfläche zur wirksamen Begrenzung gerichteter Sonnenreflexionen auf benachbarte Wohn- und Arbeitsräume, Verkehrswege sowie schützenswerte Nachbarbebauung.","Die optische Blendwirkung der geplanten Fassadenorientierungen und Neigungen ist im Rahmen einer projektspezifischen Blendanalyse gemäß den LAI-Hinweisen zur Messung, Beurteilung und Minderung von Lichtimmissionen zu bewerten.","Die vereinbarten optischen Kennwerte (Gerichteter Reflexionsgrad, Glanzgrad, Farbhomogenität innerhalb definierter Chargentoleranzen) sind anhand von Freigabemustern vor Serienfertigung verbindlich festzulegen.","Die gewählte Oberflächenstruktur muss eine dauerhafte Reinigungsfähigkeit und schmutzabweisende Selbstreinigungswirkung bei Regen unter realen Stadtbedingungen sicherstellen."],"clauseEn":["Select photovoltaic front-glass surfaces with low-reflection, satinised, or micro-textured finishes to control specular solar glare onto neighbouring occupied buildings, roadways, and sensitive receptors.","Evaluate optical glare impacts for all planned facade orientations through a project-specific glare study aligned with the LAI Guidelines for the Measurement, Assessment, and Mitigation of Light Emissions (or the equivalent national glare standard).","Confirm agreed optical metrics (specular reflectance, gloss level, and colour uniformity within defined batch tolerances) via physical approval mock-ups prior to serial production.","Selected surface textures shall maintain cleanability and resist persistent urban soiling over the facade operating life."],"verificationDe":"Vorlage eines projektspezifischen Blendgutachtens nach LAI-Hinweisen sowie Bemusterung und Freigabe von Original-Oberflächenmustern unter natürlichem Tageslicht.","verificationEn":"Submission of a project-specific glare assessment aligned with LAI Guidelines together with physical daylight sample approval prior to release.","jurisdictions":{"DE":{"de":"DE (LAI-Hinweise): Einhaltung der Richtwerte zur maximalen täglichen und jährlichen Blenddauer an schutzbedürftigen Nachbarobjekten.","en":"DE (LAI Guidelines): Compliance with daily and annual glare duration thresholds at sensitive neighbouring receptors."},"CH":{"de":"CH (SIA / BAFU): Nachweis zur Vermeidung übermäßiger Blendung gegenüber Nachbarparzellen und Verkehrsachsen.","en":"CH (SIA / BAFU): Verification preventing excessive glare impacts on adjacent plots and transport corridors."},"AT":{"de":"AT (OIB / ÖNORM): Projektspezifischer Nachweis der Blendfreiheit im Rahmen des örtlichen Bauverfahrens.","en":"AT (OIB / ÖNORM): Project-specific glare verification supporting municipal building permit approval."},"UK":{"de":"UK (Planning): Nachweis für kommunale Baugenehmigungsauflagen (Glint and Glare Assessment) bei innerstädtischen Fassaden.","en":"UK (Planning): Glint and glare documentation satisfying local planning authority conditions for urban facades."},"EU":{"de":"EU (EPBD Art. 10): Architektonische Akzeptanz und städtebauliche Verträglichkeit als Voraussetzung für hohe Solarausschöpfung.","en":"EU (EPBD Art. 10): Architectural and urban visual integration supporting high-coverage solar facade adoption."}}},{"id":"01.07","rNoPart":"07","unitDe":"Psch","unitEn":"Item","qtyDefault":"1.000","costGroup":"DIN 276 KG 335 / Zirkularität & EPBD","standards":["EPBD (EU) 2024/1275 Article 10","EN 50583-1/-2"],"titleDe":"EPBD Artikel 10, Gebäudelebenszyklus- und Zirkularitätsdokumentation","titleEn":"EPBD Article 10, Whole-Life Cycle, and Circularity Documentation","shortDe":"Materialpass, sortenreine Demontierbarkeit und Wartungs- / Ersatzteilkonzept","shortEn":"Material passport, pure-fraction disassembly, and 30 to 50 year spares concept","clauseDe":["Erstellung einer vollständigen Lebenszyklus-, Wartungs- und Zirkularitätsdokumentation zur Unterstützung der Gebäudepflichten nach EPBD (EU) 2024/1275 Artikel 10 (Solarenergie in Gebäuden) sowie gängiger Gebäudezertifizierungen.","Die Dokumentation umfasst einen strukturierten Materialpass mit Massenanteilen der Hauptwerkstoffe (Aluminium, Edelstahl, Mineralwolle, PV-Laminat), Nachweis der schadstofffreien und sortenreinen Demontierbarkeit sowie Recyclingpfade am Nutzungsende.","Dauerhafte Verklebungen, die eine sortenreine Trennung von Unterkonstruktion und PV-Modulen verhindern, sind konstruktiv zu vermeiden; lösbare mechanische Verbindungen sind vorzuziehen.","Beizufügen ist ein verbindliches Wartungs-, Inspektions- und Ersatzteilkonzept für einen Betrachtungszeitraum von 30 bis 50 Jahren, das den herstellerunabhängigen Austausch einzelner Modulfelder beschreibt."],"clauseEn":["Prepare a complete whole-life cycle, maintenance, and circularity dossier supporting building obligations under EPBD (EU) 2024/1275 Article 10 (Solar energy in buildings) and green building certification schemes.","The dossier shall include a structured material passport detailing mass shares of primary materials (aluminium, stainless steel, mineral wool, PV laminate), documentation of non-destructive pure-fraction disassembly, and end-of-life recycling pathways.","Permanent structural adhesive bonds that prevent pure-fraction separation of PV modules from the metallic substructure shall be avoided in favour of reversible mechanical fixings.","Provide a 30 to 50 year inspection, maintenance, and spares concept explicitly documenting multi-manufacturer replacement of individual module bays."],"verificationDe":"Übergabe des digitalen Materialpasses, des Demontage- und Rückbaukonzepts sowie des 30-bis-50-Jahre-Wartungshandbuchs bei Abnahme.","verificationEn":"Handover of the digital material passport, disassembly plan, and 30 to 50 year maintenance manual at practical completion.","jurisdictions":{"DE":{"de":"DE (GEG / DGNB / QNG): Strukturierter Datensatz für Gebäuderessourcenpass und Lebenszyklusbewertung.","en":"DE (GEG / DGNB / QNG): Structured dataset ready for German building resource passports and life-cycle assessment."},"CH":{"de":"CH (Minergie / SNBS): Nachweis der Grauen Energie, Langlebigkeit und rückbaubaren Fassadenkonstruktion.","en":"CH (Minergie / SNBS): Embodied carbon, durability, and reversible facade disassembly documentation."},"AT":{"de":"AT (OIB / klimaaktiv): Unterstützung österreichischer Dekarbonisierungs- und Zirkularitätsnachweise.","en":"AT (OIB / klimaaktiv): Supports Austrian building decarbonisation and circularity reporting."},"UK":{"de":"UK (BREEAM / Whole-Life Carbon): Dokumentation für Whole-Life Carbon Assessment und zirkulaere Gebäudehuelle.","en":"UK (BREEAM / Whole-Life Carbon): Structured evidence supporting Whole-Life Carbon and circular envelope credits."},"EU":{"de":"EU (EPBD Art. 10): Direkter Nachweis der Solarnutzung und langfristigen Austauschbarkeit für EU-konforme Neubauten und Sanierungen.","en":"EU (EPBD Art. 10): Direct evidence of solar deployment and long-term replaceability for EU-compliant new builds and renovations."}}},{"id":"01.08","rNoPart":"08","unitDe":"Psch","unitEn":"Item","qtyDefault":"1.000","costGroup":"DIN 276 KG 335 / Planung & Genehmigung","standards":["DIN 18516-1","VOB/C DIN 18351","MVV TB","DIN 4102-20","EN 1991-1-4"],"titleDe":"Vorprüfungs-, Ausführungs- und Genehmigungsdokumentation (Schnittstellenpaket)","titleEn":"Pre-Verification, Execution, and Statutory Approval Dossier","shortDe":"Vollständiges Nachweis- und Schnittstellenpaket für Statik, Bauphysik und Brandschutz","shortEn":"Integrated submittal dossier for structural, hygrothermal, and fire approval interfaces","clauseDe":["Erstellen, Koordinieren und Fortschreiben der vollständigen Vorprüfungs-, Werk-, Montage- und Genehmigungsdokumentation für die vorgehängte hinterlüftete PV-Fassade gemäß VOB/C DIN 18351.","Das Paket umfasst koordinierte Schnittstellenpläne zwischen Fassadenplanung, Tragwerksplanung, Bauphysik, Elektroplanung und Brandschutzkonzept einschließlich klarer Zuordnung aller erforderlichen Prüf- und Verwendbarkeitsnachweise.","Sofern für einzelne Systemkomponenten oder deren Kombination ein bauaufsichtlicher Verwendbarkeits- oder Anwendbarkeitsnachweis bzw. ein projektbezogenes Genehmigungsverfahren (z. B. Zustimmung im Einzelfall ZiE nach MBO § 20, vorhabenbezogene Bauartgenehmigung vBG nach MBO § 16a Abs. 2 Nr. 2 oder allgemeine Bauartgenehmigung aBG nach MBO § 16a Abs. 2 Nr. 1) erforderlich ist, sind sämtliche technischen Einreichungsunterlagen fristgerecht und prüffähig bereitzustellen.","Nach Fertigstellung ist eine vollständige Revisionsdokumentation (As-Built-Pläne, Fotodokumentation der verdeckten Brandschutzabschottungen im Hinterlüftungsspalt, Prüfprotokolle und Fachunternehmererklärung) zu übergeben."],"clauseEn":["Prepare, coordinate, and maintain the complete pre-verification, fabrication, installation, and statutory approval dossier for the ventilated photovoltaic rainscreen facade.","The dossier shall integrate coordinated interface drawings across facade engineering, structural engineering, building physics, electrical engineering, and the project fire strategy, mapping every mandatory test certificate and approval document.","Where any component or system assembly requires a statutory product or construction approval or a project-specific approval pathway (such as ZiE under MBO § 20, project-specific construction type approval vBG under MBO § 16a Abs. 2 Nr. 2, or general construction type approval aBG under MBO § 16a Abs. 2 Nr. 1), all technical submission packages shall be compiled in review-ready form ahead of procurement milestones.","Upon completion, deliver a full as-built handover dossier including concealed air-gap fire-barrier photographic records, commissioning test reports, and installer compliance declarations."],"verificationDe":"Freigabe der vollständigen Werk- und Montageplanung vor Fertigungsbeginn sowie lückenlose As-Built-Revisionsdokumentation inklusive Fotodokumentation aller Abschottungen vor Schlussabnahme.","verificationEn":"Sign-off of complete fabrication drawings prior to manufacturing and handover of full as-built records including concealed fire-barrier photo logs prior to final acceptance.","jurisdictions":{"DE":{"de":"DE (MVV TB): Prüffähige Fachunternehmer- und Schnittstellenunterlagen zur Übergabe an den bauvorlageberechtigten Entwurfsverfasser, Prüfingenieur (Statik) und Prüfsachverständigen für Brandschutz inkl. aBG/vBG/ZiE-Schnittstelle.","en":"DE (MVV TB): Review-ready specialist-contractor (Fachunternehmer) and interface dossier for handover to the authorised building-submission designer (bauvorlageberechtigter Entwurfsverfasser), structural check engineer, and fire reviewer, including aBG/vBG/ZiE interface."},"CH":{"de":"CH (VKF): Einreichfähige Unterlagen für die kantonale Brandschutzbehörde und QS-Verantwortliche Brandschutz (QSS2/QSS3).","en":"CH (VKF): Review-ready submittals for cantonal fire authorities and QA fire-compartmentalisedty officers (QSS2/QSS3)."},"AT":{"de":"AT (OIB RL 2): Koordinierte Nachweisführung für Baubehörde und Prüfstelle gemäß OIB-Richtlinie 2.","en":"AT (OIB RL 2): Coordinated compliance documentation for Austrian building authorities under OIB-Richtlinie 2."},"UK":{"de":"UK (Building Safety Act): Nachvollziehbarer Golden Thread Datensatz für Gateway 2 und Gateway 3 Einreichungen.","en":"UK (Building Safety Act): Traceable Golden Thread evidence pack supporting Gateway 2 and Gateway 3 submissions."},"EU":{"de":"EU (EPBD Art. 10): Standardisierte digitale Übergabe für Gebäudeenergieausweis und Asset-Management.","en":"EU (EPBD Art. 10): Standardised digital handover dataset supporting energy performance certification and asset management."}}}];
+  const PUBLISHER = "Tabernair UG (haftungsbeschränkt), Möhrendorfer Straße 22a, 91056 Erlangen, Germany, Amtsgericht Fürth HRB 22821, USt-IdNr. DE479090841";
+  const AUTHOR = "Dr Martin Stephen";
+
+  const UI = {
+    de: {
+      heroTitle: "Offener Leistungsstandard für vorgehängte hinterlüftete PV-Fassaden",
+      heroSubtitle: "Herstellerneutrale, kopierbare Ausschreibungstexte (Positionen 01.01 bis 01.08) für brandschutztechnisch abgeschottete, hinterlüftete und über 30 bis 50 Jahre herstellerunabhängig austauschbare BIPV-Fassaden nach DIN 18516-1 VHF, VOB/C DIN 18351 und EPBD Artikel 10.",
+      kpi1Label: "Referenzrahmen",
+      kpi2Label: "Leistungspositionen",
+      kpi2Val: "01.01 bis 01.08 (KG 335)",
+      kpi3Label: "Einsatzländer",
+      kpi4Label: "Offene Lizenz",
+      lblLang: "Sprache",
+      lblJuris: "Rechtsraum",
+      selLabel: "Positionen ausgewählt",
+      btnAll: "Alle (8)",
+      btnCore: "Kern-VHF (01.01-01.04)",
+      btnCopy: "Ausgewählte Positionen kopieren",
+      btnX81: "GAEB DA81 (.X81)",
+      btnXml: "GAEB-XML (.xml)",
+      btnPrint: "Drucken / Spec-PDF speichern",
+      jurPrefix: "Rechtsraum-Nachweis",
+      verifLabel: "Nachweis:",
+      unitLabel: "Einheit",
+      colAuthHead: "Herausgeber, Autor und Lizenz",
+      colAuthHtml: "<strong>Autor:</strong> " + AUTHOR + "<br><strong>Herausgeber:</strong> " + PUBLISHER + "<br><strong>Lizenz:</strong> CC BY 4.0 (Open Performance Specification)",
+      colDiscHead: "Status- und Ingenieurhinweis",
+      colDiscText: "Tabernair UG befindet sich derzeit in der Vorprüfungsphase. Es gibt noch keinen physischen Aufbau und noch keine Testergebnisse. TABERNAIR-SPEC-2026 ist eine freiwillige, herstellerneutrale Muster-Leistungsbeschreibung (kein amtliches Regelwerk von DIN, CEN, VOB oder DIBt) (CC BY 4.0) und ersetzt weder eine objektspezifische Tragwerksplanung noch einen bauaufsichtlichen Brandschutznachweis (ZiE / vBG / aBG) oder Großbrandprüfzeugnisse (DIN 4102-20 / BS 8414 / SP Fire 105 / VKF). Soweit nationale Normen genannt sind, gelten gleichwertige europäische oder nationale Nachweise (oder gleichwertig gemäß § 7 Abs. 2 VOB/A / Art. 42 RL 2014/24/EU).",
+      copiedMsg: "Positionen in die Zwischenablage kopiert.",
+      copyErrMsg: "Kopieren fehlgeschlagen: Browser hat den Zugriff auf die Zwischenablage blockiert.",
+      emptyMsg: "Bitte mindestens eine Position auswählen.",
+      xmlMsg: "GAEB-DA-XML (tabernair_spec_2026_de.xml) exportiert.",
+      x81Msg: "GAEB DA81 (tabernair_spec_2026_de.X81) exportiert."
+    },
+    en: {
+      heroTitle: "Open Performance Tender Standard for Ventilated BIPV Facades",
+      heroSubtitle: "Vendor-neutral, copy-pasteable performance clauses (Positions 01.01 to 01.08) for fire-compartmentalised, rear-ventilated BIPV rainscreens (DIN 18516-1 VHF) that accept certified PV modules from different manufacturers over a 30 to 50 year building life.",
+      kpi1Label: "Reference Basis",
+      kpi2Label: "Tender Positions",
+      kpi2Val: "01.01 to 01.08 (NBS / KG 335)",
+      kpi3Label: "Jurisdictions",
+      kpi4Label: "Open Licence",
+      lblLang: "Language",
+      lblJuris: "Jurisdiction",
+      selLabel: "positions selected",
+      btnAll: "Select All (8)",
+      btnCore: "Core VHF (01.01-01.04)",
+      btnCopy: "Copy Selected Clauses",
+      btnX81: "Download GAEB DA81 (.X81)",
+      btnXml: "Download GAEB-XML (.xml)",
+      btnPrint: "Print / Save Spec PDF",
+      jurPrefix: "Jurisdiction Verification Clause",
+      verifLabel: "Verification:",
+      unitLabel: "Unit",
+      colAuthHead: "Publisher, Author, and Licence",
+      colAuthHtml: "<strong>Author:</strong> " + AUTHOR + "<br><strong>Publisher:</strong> " + PUBLISHER + "<br><strong>Licence:</strong> CC BY 4.0 (Open Performance Specification)",
+      colDiscHead: "Status and Engineering Disclaimer",
+      colDiscText: "Tabernair UG is currently in the pre-test stage. No physical build and no test results yet. TABERNAIR-SPEC-2026 is a voluntary, vendor-neutral reference tender specification (not an accredited DIN, CEN, VOB, or DIBt normative standard) (CC BY 4.0) and does not substitute for project-specific structural engineering (Tragwerksplanung), building authority fire approval (Brandschutznachweis / ZiE / vBG / aBG), or full-scale physical test certificates (DIN 4102-20 / BS 8414 / SP Fire 105 / VKF). Where national standards are cited, equivalent European or national verifications apply (or equivalent pursuant to § 7 Abs. 2 VOB/A and Art. 42 Directive 2014/24/EU).",
+      copiedMsg: "Selected tender clauses copied to clipboard.",
+      copyErrMsg: "Copy failed: clipboard access was blocked by the browser.",
+      emptyMsg: "Please select at least one position.",
+      xmlMsg: "GAEB-DA-XML (tabernair_spec_2026_de.xml) downloaded.",
+      x81Msg: "GAEB DA81 (tabernair_spec_2026_de.X81) downloaded."
+    }
+  };
+
+  let state = {
+    lang: "de",
+    jur: "DE",
+    selected: new Set(POSITIONS.map(p => p.id))
+  };
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+  }
+
+  function render() {
+    const u = UI[state.lang];
+    document.documentElement.lang = state.lang;
+    document.getElementById("heroTitle").textContent = u.heroTitle;
+    document.getElementById("heroSubtitle").textContent = u.heroSubtitle;
+    document.getElementById("kpi1Label").textContent = u.kpi1Label;
+    document.getElementById("kpi2Label").textContent = u.kpi2Label;
+    document.getElementById("kpi2Val").textContent = u.kpi2Val;
+    document.getElementById("kpi3Label").textContent = u.kpi3Label;
+    document.getElementById("kpi4Label").textContent = u.kpi4Label;
+    document.getElementById("lblLang").textContent = u.lblLang;
+    document.getElementById("lblJuris").textContent = u.lblJuris;
+    document.getElementById("selLabel").textContent = u.selLabel;
+    document.getElementById("btnAll").textContent = u.btnAll;
+    document.getElementById("btnCore").textContent = u.btnCore;
+    document.getElementById("btnCopy").textContent = u.btnCopy;
+    document.getElementById("btnX81").textContent = u.btnX81;
+    document.getElementById("btnXml").textContent = u.btnXml;
+    document.getElementById("btnPrint").textContent = u.btnPrint;
+    document.getElementById("colAuthHead").textContent = u.colAuthHead;
+    document.getElementById("colAuthText").innerHTML = u.colAuthHtml;
+    document.getElementById("colDiscHead").textContent = u.colDiscHead;
+    document.getElementById("colDiscText").textContent = u.colDiscText;
+    document.getElementById("selCount").textContent = state.selected.size + " / " + POSITIONS.length;
+
+    const list = document.getElementById("positionsList");
+    list.innerHTML = "";
+
+    POSITIONS.forEach(p => {
+      const checked = state.selected.has(p.id);
+      const card = document.createElement("article");
+      card.className = "pos-card" + (checked ? " selected" : "");
+
+      const title = state.lang === "de" ? p.titleDe : p.titleEn;
+      const unit = state.lang === "de" ? p.unitDe : p.unitEn;
+      const paras = state.lang === "de" ? p.clauseDe : p.clauseEn;
+      const verif = state.lang === "de" ? p.verificationDe : p.verificationEn;
+      const jNote = p.jurisdictions[state.jur][state.lang];
+
+      const parasHtml = paras.map(txt => "<p>" + txt + "</p>").join("");
+      const stdsHtml = p.standards.map(s => '<span class="std-tag">' + s + '</span>').join("");
+
+      card.innerHTML =
+        '<div class="pos-head">' +
+          '<div class="pos-title-wrap">' +
+            '<input type="checkbox" class="pos-check" data-id="' + p.id + '"' + (checked ? " checked" : "") + ' aria-label="Select position ' + p.id + '">' +
+            '<div>' +
+              '<span class="pos-id">POS ' + p.id + '</span>' +
+              '<h2 class="pos-title">' + title + '</h2>' +
+            '</div>' +
+          '</div>' +
+          '<div class="pos-meta-right">' +
+            '<span class="pill">' + p.costGroup + '</span>' +
+            '<span class="pill">' + u.unitLabel + ': ' + unit + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="pos-body">' +
+          parasHtml +
+          '<div class="pos-standards">' + stdsHtml + '</div>' +
+          '<div class="jurisdiction-box">' +
+            '<strong>' + u.jurPrefix + ' (' + state.jur + ')</strong>' +
+            jNote +
+          '</div>' +
+          '<div class="verif-box">' +
+            '<strong>' + u.verifLabel + '</strong>' + verif +
+          '</div>' +
+        '</div>';
+
+      list.appendChild(card);
+    });
+
+    list.querySelectorAll(".pos-check").forEach(cb => {
+      cb.addEventListener("change", function() {
+        const id = this.getAttribute("data-id");
+        if (this.checked) state.selected.add(id);
+        else state.selected.delete(id);
+        document.getElementById("selCount").textContent = state.selected.size + " / " + POSITIONS.length;
+        this.closest(".pos-card").classList.toggle("selected", this.checked);
+      });
+    });
+  }
+
+  function buildPlainTextExport() {
+    const picked = POSITIONS.filter(p => state.selected.has(p.id));
+    if (!picked.length) return "";
+    const eqNote = state.lang === "de"
+      ? "Gleichwertigkeitsklausel: Soweit nationale Normen genannt sind, gelten gleichwertige europäische oder nationale Nachweise (oder gleichwertig gemäß § 7 Abs. 2 VOB/A / Art. 42 RL 2014/24/EU)."
+      : "Equivalency clause: Where national standards are cited, equivalent European or national verifications apply (or equivalent pursuant to § 7 Abs. 2 VOB/A and Art. 42 Directive 2014/24/EU).";
+    const header = state.lang === "de"
+      ? "TABERNAIR-SPEC-2026 (Edition 1.0, CC BY 4.0) - Leistungsverzeichnis DIN 18516-1 VHF / VOB/C DIN 18351\nRechtsraum: " + state.jur + " | Autor: " + AUTHOR + "\n" + eqNote + "\n" + "=".repeat(72)
+      : "TABERNAIR-SPEC-2026 (Edition 1.0, CC BY 4.0) - Performance Tender Clauses (DIN 18516-1 VHF / NBS / EPBD Art. 10)\nJurisdiction: " + state.jur + " | Author: " + AUTHOR + "\n" + eqNote + "\n" + "=".repeat(72);
+
+    const blocks = picked.map(p => {
+      const title = state.lang === "de" ? p.titleDe : p.titleEn;
+      const unit = state.lang === "de" ? p.unitDe : p.unitEn;
+      const paras = state.lang === "de" ? p.clauseDe : p.clauseEn;
+      const verif = state.lang === "de" ? p.verificationDe : p.verificationEn;
+      const jNote = p.jurisdictions[state.jur][state.lang];
+      const stdLbl = state.lang === "de" ? "Normenbezug: " : "Standards: ";
+      const jurLbl = state.lang === "de" ? "Rechtsraum (" : "Jurisdiction (";
+      return [
+        "\nPOS " + p.id + " | " + title + " [" + unit + "] (" + p.costGroup + ")",
+        "-".repeat(72),
+        ...paras,
+        stdLbl + p.standards.join(", "),
+        jurLbl + state.jur + "): " + jNote,
+        (state.lang === "de" ? "Nachweis: " : "Verification: ") + verif
+      ].join("\n");
+    });
+    return header + "\n" + blocks.join("\n");
+  }
+
+  function escXml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+  }
+
+  function buildGaebXml(picked) {
+    const descrip = "Freiwillige, herstellerneutrale Muster-Leistungsbeschreibung (kein amtliches Regelwerk von DIN, CEN, VOB oder DIBt). Herstellerneutrale Leistungsbeschreibung nach VOB/C DIN 18351 und DIN 276 KG 335 für brandschutztechnisch abgeschottete, hinterlüftete und herstellerunabhängig austauschbare BIPV-Fassaden. Autor: Dr Martin Stephen. Herausgeber: Tabernair UG (haftungsbeschränkt), Möhrendorfer Straße 22a, 91056 Erlangen, Amtsgericht Fürth HRB 22821, USt-IdNr. DE479090841. Lizenz: CC BY 4.0. Statushinweis: Tabernair UG befindet sich derzeit in der Vorprüfungsphase. Es gibt noch keinen physischen Aufbau und noch keine Testergebnisse. Dieses Dokument ist eine freiwillige, herstellerneutrale Muster-Leistungsbeschreibung (kein amtliches Regelwerk von DIN, CEN, VOB oder DIBt); sie ersetzt weder eine objektspezifische Tragwerksplanung noch einen bauaufsichtlichen Brandschutznachweis (ZiE / vBG / aBG) oder Großbrandprüfberichte (DIN 4102-20 / BS 8414 / SP Fire 105 / VKF). Soweit nationale Normen genannt sind, gelten gleichwertige europäische oder nationale Nachweise (oder gleichwertig gemäß § 7 Abs. 2 VOB/A / Art. 42 RL 2014/24/EU). EN: Tabernair UG is currently in the pre-test stage. No physical build and no test results yet. This document is a voluntary, vendor-neutral reference tender specification (not an accredited DIN, CEN, VOB, or DIBt normative standard). Where national standards are cited, equivalent European or national verifications apply (or equivalent pursuant to § 7 Abs. 2 VOB/A and Art. 42 Directive 2014/24/EU).";
+    const items = picked.map(p => {
+      const detail = [
+        ...p.clauseDe,
+        "Normenbezug: " + p.standards.join(", ") + ".",
+        "Nachweis: " + p.verificationDe,
+        "Rechtsraum (" + state.jur + "): " + p.jurisdictions[state.jur].de
+      ];
+      return '              <Item ID="POS_' + p.id.replace(".", "_") + '" RNoPart="' + p.rNoPart + '">\n' +
+        '                <Qty>' + p.qtyDefault + '</Qty>\n' +
+        '                <QU>' + escXml(p.unitDe) + '</QU>\n' +
+        '                <Description>\n' +
+        '                  <CompleteText>\n' +
+        '                    <DetailTxt>\n' +
+        '                      <Text>\n' +
+        detail.map(d => '                        <p><span>' + escXml(d) + '</span></p>').join("\n") + '\n' +
+        '                      </Text>\n' +
+        '                    </DetailTxt>\n' +
+        '                    <OutlineText>\n' +
+        '                      <OutlTxt>\n' +
+        '                        <TextOutlTxt>\n' +
+        '                          <p><span>' + escXml(p.titleDe) + '</span></p>\n' +
+        '                        </TextOutlTxt>\n' +
+        '                      </OutlTxt>\n' +
+        '                    </OutlineText>\n' +
+        '                  </CompleteText>\n' +
+        '                </Description>\n' +
+        '              </Item>';
+    }).join("\n");
+
+    return '<?xml version="1.0" encoding="UTF-8"?>\n' +
+      '<GAEB xmlns="http://www.gaeb.de/GAEB_DA_XML/DA81/3.2">\n' +
+      '  <GAEBInfo>\n' +
+      '    <Version>3.2</Version>\n' +
+      '    <VersDate>2013-10</VersDate>\n' +
+      '    <Date>2026-12-23</Date>\n' +
+      '    <Time>16:00:00</Time>\n' +
+      '    <ProgSystem>TABERNAIR-SPEC-2026 Open Tender Standard Generator</ProgSystem>\n' +
+      '    <ProgName>TABERNAIR-SPEC-2026 v1.0 (CC BY 4.0) - Tabernair UG / Dr Martin Stephen</ProgName>\n' +
+      '  </GAEBInfo>\n' +
+      '  <PrjInfo>\n' +
+      '    <NamePrj>TABERNAIR-SPEC-2026</NamePrj>\n' +
+      '    <LblPrj>Offener Leistungsstandard für vorgehängte hinterlüftete PV-Fassaden (DIN 18516-1 VHF)</LblPrj>\n' +
+      '    <Descrip>' + escXml(descrip) + '</Descrip>\n' +
+      '    <Cur>EUR</Cur>\n' +
+      '    <CurLbl>Euro</CurLbl>\n' +
+      '  </PrjInfo>\n' +
+      '  <Award>\n' +
+      '    <DP>81</DP>\n' +
+      '    <AwardInfo>\n' +
+      '      <Cat>OpenCall</Cat>\n' +
+      '      <Cur>EUR</Cur>\n' +
+      '      <CurLbl>Euro</CurLbl>\n' +
+      '    </AwardInfo>\n' +
+      '    <OWN>\n' +
+      '      <Address>\n' +
+      '        <Name1>[Auftraggeber / Bauherr einsetzen]</Name1>\n' +
+      '        <Name2>[Projektbezeichnung / Vergabestelle einsetzen]</Name2>\n' +
+      '        <Street>[Straße und Hausnummer einsetzen]</Street>\n' +
+      '        <PCode>[PLZ]</PCode>\n' +
+      '        <City>[Ort]</City>\n' +
+      '        <Country>Germany</Country>\n' +
+      '      </Address>\n' +
+      '    </OWN>\n' +
+      '    <BoQ ID="BOQ_TABERNAIR_SPEC_2026">\n' +
+      '      <BoQInfo>\n' +
+      '        <Name>TABERNAIR-SPEC-2026</Name>\n' +
+      '        <LblBoQ>Vorgehängte hinterlüftete PV-Fassade (DIN 18516-1 VHF / VOB/C DIN 18351 / DIN 276 KG 335)</LblBoQ>\n' +
+      '        <Date>2026-12-23</Date>\n' +
+      '        <OutlCompl>AllTxt</OutlCompl>\n' +
+      '        <BoQBkdn>\n' +
+      '          <Type>BoQLevel</Type>\n' +
+      '          <Length>2</Length>\n' +
+      '          <Num>Yes</Num>\n' +
+      '        </BoQBkdn>\n' +
+      '        <BoQBkdn>\n' +
+      '          <Type>Item</Type>\n' +
+      '          <Length>2</Length>\n' +
+      '          <Num>Yes</Num>\n' +
+      '        </BoQBkdn>\n' +
+      '      </BoQInfo>\n' +
+      '      <BoQBody>\n' +
+      '        <BoQCtgy ID="CAT_01" RNoPart="01">\n' +
+      '          <LblTx>\n' +
+      '            <p><span>Vorgehängte hinterlüftete Photovoltaik-Fassade (DIN 18516-1 VHF) - Leistungspositionen 01.01 bis 01.08</span></p>\n' +
+      '          </LblTx>\n' +
+      '          <BoQBody>\n' +
+      '            <Itemlist>\n' +
+      items + '\n' +
+      '            </Itemlist>\n' +
+      '          </BoQBody>\n' +
+      '        </BoQCtgy>\n' +
+      '      </BoQBody>\n' +
+      '    </BoQ>\n' +
+      '  </Award>\n' +
+      '</GAEB>\n';
+  }
+
+  function downloadSelectedXml(ext) {
+    const extension = ext === "X81" ? "X81" : "xml";
+    const picked = POSITIONS.filter(p => state.selected.has(p.id));
+    if (!picked.length) { showToast(UI[state.lang].emptyMsg); return; }
+    const xml = buildGaebXml(picked);
+    const blob = new Blob([xml], { type: "application/xml;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "tabernair_spec_2026_de." + extension;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast(extension === "X81" ? UI[state.lang].x81Msg : UI[state.lang].xmlMsg);
+  }
+
+  document.querySelectorAll("[data-lang]").forEach(btn => {
+    btn.addEventListener("click", function() {
+      document.querySelectorAll("[data-lang]").forEach(b => b.classList.remove("active"));
+      this.classList.add("active");
+      state.lang = this.getAttribute("data-lang");
+      render();
+    });
+  });
+
+  document.querySelectorAll("[data-jur]").forEach(btn => {
+    btn.addEventListener("click", function() {
+      document.querySelectorAll("[data-jur]").forEach(b => b.classList.remove("active"));
+      this.classList.add("active");
+      state.jur = this.getAttribute("data-jur");
+      render();
+    });
+  });
+
+  document.getElementById("btnTheme").addEventListener("click", function() {
+    document.body.classList.toggle("light-mode");
+    this.textContent = document.body.classList.contains("light-mode") ? "Dark Studio" : "Print View";
+  });
+
+  document.getElementById("btnAll").addEventListener("click", () => {
+    state.selected = new Set(POSITIONS.map(p => p.id));
+    render();
+  });
+
+  document.getElementById("btnCore").addEventListener("click", () => {
+    state.selected = new Set(["01.01", "01.02", "01.03", "01.04"]);
+    render();
+  });
+
+  function fallbackCopyText(txt) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = txt;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      ta.remove();
+      return Boolean(ok);
+    } catch {
+      return false;
+    }
+  }
+
+  document.getElementById("btnCopy").addEventListener("click", () => {
+    const txt = buildPlainTextExport();
+    if (!txt) { showToast(UI[state.lang].emptyMsg); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt)
+        .then(() => showToast(UI[state.lang].copiedMsg))
+        .catch(() => {
+          const ok = fallbackCopyText(txt);
+          showToast(ok ? UI[state.lang].copiedMsg : UI[state.lang].copyErrMsg);
+        });
+    } else {
+      const ok = fallbackCopyText(txt);
+      showToast(ok ? UI[state.lang].copiedMsg : UI[state.lang].copyErrMsg);
+    }
+  });
+
+  document.getElementById("btnX81").addEventListener("click", () => downloadSelectedXml("X81"));
+  document.getElementById("btnXml").addEventListener("click", () => downloadSelectedXml("xml"));
+  document.getElementById("btnPrint").addEventListener("click", () => window.print());
+
+  window.__SPEC_STATE = () => ({ lang: state.lang, jur: state.jur, selectedCount: state.selected.size, exportLen: buildPlainTextExport().length });
+  window.__SPEC_BUILD_XML = () => buildGaebXml(POSITIONS.filter(p => state.selected.has(p.id)));
+  window.__SPEC_BUILD_TEXT = () => buildPlainTextExport();
+  render();
+})();
+</script>
+</body>
+</html>

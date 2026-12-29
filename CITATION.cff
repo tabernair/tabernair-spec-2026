@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using the Zenodo DOI below."
+title: "TABERNAIR-SPEC-2026 (Edition 1.0): Open BIPV Facade Tender Standard for Fire-Compartmentalised, Replaceable Ventilated Facades (DIN 18516-1 VHF)"
+authors:
+  - family-names: Stephen
+    given-names: Martin
+    orcid: "https://orcid.org/0009-0001-2059-9597"
+    affiliation: "Tabernair UG (haftungsbeschränkt), Erlangen, Germany"
+version: "1.1"
+date-released: "2026-12-23"
+doi: "10.5281/zenodo.25580951"
+url: "https://zenodo.org/records/25580951"
+license: CC-BY-4.0
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25580951"
+    description: "Canonical version DOI on Zenodo"
+  - type: doi
+    value: "10.5281/zenodo.25571741"
+    description: "Concept DOI (all versions) on Zenodo"
+keywords:
+  - "BIPV"
+  - "DIN 18516-1 VHF"
+  - "GAEB-DA-XML 3.2"
+  - "VOB/A"
+  - "DIN 4102-20"
+  - "MBO"
+  - "ventilated rainscreen facade"
+  - "tender specification"
+  - "building-integrated photovoltaics"
+  - "Tabernair"
+preferred-citation:
+  type: report
+  title: 'TABERNAIR-SPEC-2026 (Edition 1.0): Open BIPV Facade Tender Standard for Fire-Compartmentalised, Replaceable Ventilated Facades (DIN 18516-1 VHF)'
+  authors:
+  - family-names: Stephen
+    given-names: Martin
+    orcid: https://orcid.org/0009-0001-2059-9597
+    affiliation: Tabernair UG (haftungsbeschränkt), Erlangen, Germany
+  publisher:
+    name: Zenodo
+  version: '1.1'
+  year: 2026
+  doi: 10.5281/zenodo.25580951
+  url: https://zenodo.org/records/25580951
+  license: CC-BY-4.0

@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GAEB xmlns="http://www.gaeb.de/GAEB_DA_XML/DA81/3.2">
+  <GAEBInfo>
+    <Version>3.2</Version>
+    <VersDate>2013-10</VersDate>
+    <Date>2026-12-23</Date>
+    <Time>15:40:00</Time>
+    <ProgSystem>TABERNAIR-SPEC-2026 Open Tender Standard Generator</ProgSystem>
+    <ProgName>TABERNAIR-SPEC-2026 v1.0 (CC BY 4.0) - Tabernair UG / Dr Martin Stephen</ProgName>
+  </GAEBInfo>
+  <PrjInfo>
+    <NamePrj>TABERNAIR-SPEC-2026</NamePrj>
+    <LblPrj>Offener Leistungsstandard für vorgehängte hinterlüftete PV-Fassaden (DIN 18516-1 VHF)</LblPrj>
+    <Descrip>Freiwillige, herstellerneutrale Muster-Leistungsbeschreibung (kein amtliches Regelwerk von DIN, CEN, VOB oder DIBt). Herstellerneutrale Leistungsbeschreibung nach VOB/C DIN 18351 und DIN 276 KG 335 für brandschutztechnisch abgeschottete, hinterlüftete und herstellerunabhängig austauschbare BIPV-Fassaden. Autor: Dr Martin Stephen. Herausgeber: Tabernair UG (haftungsbeschränkt), Möhrendorfer Straße 22a, 91056 Erlangen, Amtsgericht Fürth HRB 22821, USt-IdNr. DE479090841. Lizenz: CC BY 4.0. Statushinweis: Tabernair UG befindet sich derzeit in der Vorprüfungsphase. Es gibt noch keinen physischen Aufbau und noch keine Testergebnisse. Dieses Dokument ist eine freiwillige, herstellerneutrale Muster-Leistungsbeschreibung (kein amtliches Regelwerk von DIN, CEN, VOB oder DIBt); sie ersetzt weder eine objektspezifische Tragwerksplanung noch einen bauaufsichtlichen Brandschutznachweis (ZiE / vBG / aBG) oder Großbrandprüfberichte (DIN 4102-20 / BS 8414 / SP Fire 105 / VKF). Soweit nationale Normen genannt sind, gelten gleichwertige europäische oder nationale Nachweise (oder gleichwertig gemäß § 7 Abs. 2 VOB/A / Art. 42 RL 2014/24/EU). EN: Tabernair UG is currently in the pre-test stage. No physical build and no test results yet. This document is a voluntary, vendor-neutral reference tender specification (not an accredited DIN, CEN, VOB, or DIBt normative standard). Where national standards are cited, equivalent European or national verifications apply (or equivalent pursuant to § 7 Abs. 2 VOB/A and Art. 42 Directive 2014/24/EU).</Descrip>
+    <Cur>EUR</Cur>
+    <CurLbl>Euro</CurLbl>
+  </PrjInfo>
+  <Award>
+    <DP>81</DP>
+    <AwardInfo>
+      <Cat>OpenCall</Cat>
+      <Cur>EUR</Cur>
+      <CurLbl>Euro</CurLbl>
+    </AwardInfo>
+    <OWN>
+      <Address>
+        <Name1>[Auftraggeber / Bauherr einsetzen]</Name1>
+        <Name2>[Projektbezeichnung / Vergabestelle einsetzen]</Name2>
+        <Street>[Straße und Hausnummer einsetzen]</Street>
+        <PCode>[PLZ]</PCode>
+        <City>[Ort]</City>
+        <Country>Germany</Country>
+      </Address>
+    </OWN>
+    <BoQ ID="BOQ_TABERNAIR_SPEC_2026">
+      <BoQInfo>
+        <Name>TABERNAIR-SPEC-2026</Name>
+        <LblBoQ>Vorgehängte hinterlüftete PV-Fassade (DIN 18516-1 VHF / VOB/C DIN 18351 / DIN 276 KG 335)</LblBoQ>
+        <Date>2026-12-23</Date>
+        <OutlCompl>AllTxt</OutlCompl>
+        <BoQBkdn>
+          <Type>BoQLevel</Type>
+          <Length>2</Length>
+          <Num>Yes</Num>
+        </BoQBkdn>
+        <BoQBkdn>
+          <Type>Item</Type>
+          <Length>2</Length>
+          <Num>Yes</Num>
+        </BoQBkdn>
+      </BoQInfo>
+      <BoQBody>
+        <BoQCtgy ID="CAT_01" RNoPart="01">
+          <LblTx>
+            <p><span>Vorgehängte hinterlüftete Photovoltaik-Fassade (DIN 18516-1 VHF) - Leistungspositionen 01.01 bis 01.08</span></p>
+          </LblTx>
+          <BoQBody>
+            <Itemlist>
+          <Item ID="POS_01_01" RNoPart="01">
+            <Qty>1000.000</Qty>
+            <QU>m2</QU>
+            <Description>
+              <CompleteText>
+                <DetailTxt>
+                  <Text>
+                <p><span>Liefern und fachgerechtes Montieren einer nichtbrennbaren Primär- und Sekundär-Unterkonstruktion für eine vorgehängte hinterlüftete Fassade (DIN 18516-1 VHF) mit integrierter Photovoltaik-Bekleidung gemäß VOB/C DIN 18351.</span></p>
+                <p><span>Sämtliche tragenden Metallkomponenten, Wandkonsolen, Verankerungsmittel und Profilträger sind mindestens in Baustoffklasse A1 (hilfsweise A2-s1,d0 für thermische Trennelemente gemäß EN 13501-1) auszuführen.</span></p>
+                <p><span>Die statische Bemessung erfolgt objektbezogen nach EN 1991-1-4 (Eurocode 1, Windlasten einschließlich Eck- und Randzonen-Sogspitzen), Eigengewicht der PV-Bekleidung sowie Zwängungsfreiheit bei thermischer Längenänderung über eine geplante Nutzungsdauer der Unterkonstruktion von mindestens 50 Jahren.</span></p>
+                <p><span>Korrosionsschutz und Werkstoffpaarung sind gemäß den örtlichen Expositionsklassen so auszulegen, dass Kontaktkorrosion dauerhaft ausgeschlossen wird.</span></p>
+                <p><span>Normenbezug: DIN 18516-1, VOB/C DIN 18351, EN 13501-1, EN 1991-1-4.</span></p>
+                <p><span>Nachweis: Vorlage einer geprüften objektspezifischen Typen- oder Einzelstatik nach EN 1991-1-4, Baustoffklassennachweise nach EN 13501-1 sowie Korrosionsschutznachweis vor Ausführungsbeginn.</span></p>
+                <p><span>Länderspezifische Hinweise: DE (MVV TB): Verankerung in tragendem Untergrund nach ETA / abZ; Bemessung gemäß DIN 18516-1 und EN 1991-1-4/NA. | CH (VKF): Nichtbrennbare Unterkonstruktion RF1 für Gebäude mittlerer Höhe und Hochhäuser gemäß VKF Brandschutznorm. | AT (OIB RL 2): Ausführung mindestens A2 für Gebäudeklassen 4 und 5 gemäß OIB-Richtlinie 2. | UK (BS 8414-2): Nichtbrennbare Unterkonstruktion A1/A2-s1,d0 für relevante Gebäude nach Building Regulations Approved Document B. | EU (EPBD Art. 10): Dauerhafte 50-Jahre-Trägerstruktur als Grundlage für mehrzyklische Solarnutzung der Gebäudehuelle.</span></p>
+                  </Text>
+                </DetailTxt>
+                <OutlineText>
+                  <OutlTxt>
+                    <TextOutlTxt>
+                      <p><span>Nichtbrennbare Primär- und Sekundär-Unterkonstruktion (DIN 18516-1 VHF) (Unterkonstruktion DIN 18516-1 VHF, Klasse A1/A2-s1,d0, 50 Jahre Nutzungsdauer)</span></p>
+                    </TextOutlTxt>
+                  </OutlTxt>
+                </OutlineText>
+              </CompleteText>
+            </Description>
+          </Item>
+          <Item ID="POS_01_02" RNoPart="02">
+            <Qty>1000.000</Qty>
+            <QU>m2</QU>
+            <Description>
+              <CompleteText>
+                <DetailTxt>
+                  <Text>
+                <p><span>Herstellen eines normgerechten, durchgehend wirksamen Hinterlüftungsraums (Hinterlüftungsspalt) zwischen der nichtbrennbaren Wärmedämmung und der Rückseite der PV-Bekleidung gemäß DIN 18516-1.</span></p>
+                <p><span>Die Geometrie der Zuluft- und Abluftöffnungen an Sockel, Sturz, Brüstung und Attika sowie der freie Querschnitt im Hinterlüftungsspalt sind so auszubilden, dass im Normalbetrieb eine ungehinderte passive Konvektionsströmung stattfindet.</span></p>
+                <p><span>Die passive Luftführung muss zwei bauphysikalische Leistungsziele gleichzeitig erfüllen: erstens Abfuhr von Bau- und Diffusionsfeuchte zur Vermeidung von Kondensatbildung, zweitens Begrenzung der Betriebstemperatur der PV-Module unter hoher Einstrahlung zur Sicherung des Jahresertrags und zur Vermeidung beschleunigter thermischer Alterung.</span></p>
+                <p><span>Dauerhafte Strömungshindernisse durch ungeschützte Kabelbündel, herabhängende Dämmstoffe oder nicht abgestimmte Querprofile im Hinterlüftungsraum sind unzulässig.</span></p>
+                <p><span>Normenbezug: DIN 18516-1, VOB/C DIN 18351, EN 50583-1/-2.</span></p>
+                <p><span>Nachweis: Nachweis der freien Lüftungsquerschnitte in Werk- und Montageplänen (Schnittzeichnungen Sockel, Geschossübergang, Attika) sowie bauphysikalischer Feuchteschutznachweis.</span></p>
+                <p><span>Länderspezifische Hinweise: DE (DIN 18516-1): Einhaltung der Mindestquerschnitte für den Hinterlüftungsraum einschließlich Insektenschutz mit ausreichendem freiem Durchlass. | CH (VKF): Luftführung so planen, dass Brandschutzabschottungen die Normalbetriebs-Konvektion nicht dauerhaft unterbinden. | AT (OIB RL 2): Abstimmung der Lüftungsquerschnitte mit geschossweisen Brandschutzbarrieren im Hinterlüftungsspalt. | UK (BS 8414-2): Dokumentation der offenen Lüftungsebene im Normalzustand bei gleichzeitig nachgewiesenem Abschluss im Brandfall. | EU (EPBD Art. 10): Nachvollziehbare Ertrags- und Temperaturannahmen für die Solarenergie-Potenzialbewertung des Gebäudes.</span></p>
+                  </Text>
+                </DetailTxt>
+                <OutlineText>
+                  <OutlTxt>
+                    <TextOutlTxt>
+                      <p><span>Definierter Hinterlüftungsraum und thermische Konvektionsführung (Durchgängiger Hinterlüftungsspalt zur passiven Modulkühlung und Feuchteabfuhr)</span></p>
+                    </TextOutlTxt>
+                  </OutlTxt>
+                </OutlineText>
+              </CompleteText>
+            </Description>
+          </Item>
+          <Item ID="POS_01_03" RNoPart="03">
+            <Qty>250.000</Qty>
+            <QU>m</QU>
+            <Description>
+              <CompleteText>
+                <DetailTxt>
+                  <Text>
+                <p><span>Liefern und Einbauen eines leistungsbezogenen Brandschutz-Abschottungssystems innerhalb des Hinterlüftungsspalts an allen gemäß Brandschutzkonzept erforderlichen horizontalen Geschoss- und vertikalen Brandabschnittsgrenzen.</span></p>
+                <p><span>Das System muss nachweislich verhindern, dass Feuer und heiße Brandgase über den Kamineffekt des Hinterlüftungsraums geschossübergreifend weitergeleitet werden, ohne die für den Normalbetrieb erforderliche Hinterlüftung dauerhaft zu blockieren.</span></p>
+                <p><span>Die Ausführung erfolgt herstellerneutral auf Basis prüfbarer Leistungsanforderungen: lückenloser Anschluss an den Rohbau und die nichtbrennbare Dämmebene, definierte Funktionssicherheit im Brandfall sowie revisionsfähige Dokumentation aller Abschottungsebenen.</span></p>
+                <p><span>Zulassungs- und Prüfstatus sind vor Auftragsvergabe offen darzulegen; sofern für die konkrete Systemkombination kein allgemeines bauaufsichtliches Prüfzeugnis oder keine allgemeine Bauartgenehmigung (aBG) vorliegt, ist der Nachweispfad über ein Großbrandprüfprogramm oder eine objektbezogene Zustimmung im Einzelfall (ZiE) vertraglich festzulegen.</span></p>
+                <p><span>Normenbezug: DIN 4102-20, MVV TB, EN 13501-1, VKF Brandschutznorm, OIB-Richtlinie 2, BS 8414-2.</span></p>
+                <p><span>Nachweis: Vorlage des anwendbaren bauaufsichtlichen Nachweises (Prüfbericht nach DIN 4102-20 / MVV TB, VKF, OIB-Richtlinie 2 oder BS 8414-2) bzw. verbindlicher Projekt-Nachweispfad (aBG / ZiE) abgestimmt mit dem Prüfsachverständigen für Brandschutz.</span></p>
+                <p><span>Länderspezifische Hinweise: DE (MVV TB / DIN 4102-20): Nachweis gegen Brandweiterleitung über den Hinterlüftungsspalt für Gebäudeklassen 4 und 5 sowie Sonderbauten; Abstimmung aBG / vBG / ZiE. | CH (VKF): Geschossweise Brandabschottung im Hohlraum nach VKF Brandschutznorm und VKF Brandschutzrichtlinie Verwendung von Baustoffen. | AT (OIB RL 2): Nachweis der Begrenzung der Brandausbreitung an der Fassade für GK 4 und GK 5 gemäß OIB-Richtlinie 2. | UK (BS 8414-2): Systemnachweis für belüftete Fassaden mit fire barriers gemäß BS 8414-2 und Bewertungskriterien nach BR 135. | EU (EPBD Art. 10): Integration von Gebäudebrandschutz als Pflichtvoraussetzung für großflächige Fassaden-Photovoltaik im Bestand und Neubau.</span></p>
+                  </Text>
+                </DetailTxt>
+                <OutlineText>
+                  <OutlTxt>
+                    <TextOutlTxt>
+                      <p><span>Brandschutzabschottung im Hinterlüftungsspalt (geschossweise Brandweiterleitung) (Verhinderung geschossübergreifender Brandweiterleitung ohne Dauerblockade der Konvektion)</span></p>
+                    </TextOutlTxt>
+                  </OutlTxt>
+                </OutlineText>
+              </CompleteText>
+            </Description>
+          </Item>
+          <Item ID="POS_01_04" RNoPart="04">
+            <Qty>1000.000</Qty>
+            <QU>m2</QU>
+            <Description>
+              <CompleteText>
+                <DetailTxt>
+                  <Text>
+                <p><span>Ausbildung der Modulfeld-Aufnahme als offenes, herstellerunabhängiges Befestigungssystem, das zertifizierte Photovoltaik-Module verschiedener Hersteller nach IEC 61215, IEC 61730 und EN 50583-1/-2 sicher aufnehmen kann.</span></p>
+                <p><span>Die Konstruktion muss eine vollständige, zerstörungsfreie Front-Austauschbarkeit jedes einzelnen Modulfeldes ermöglichen, ohne benachbarte PV-Felder, angrenzende Blechbekleidungen oder die Primär-Unterkonstruktion rückbauen zu müssen.</span></p>
+                <p><span>Über eine Gebäudestandzeit von 30 bis 50 Jahren muss ein späteres Repowering oder ein Einzelmodultausch durch aktuell verfügbare, zertifizierte PV-Module anderer Hersteller ohne Eingriff in die tragende Primär-Unterkonstruktion technisch möglich bleiben (Ausschluss von Ein-Hersteller-Abhängigkeit).</span></p>
+                <p><span>Die mechanische Klemmung bzw. Halterung ist so auszuführen, dass Glasbruch, thermische Zwängungen und Punktlastspitzen auf die PV-Laminate vermieden werden.</span></p>
+                <p><span>Normenbezug: IEC 61215, IEC 61730, EN 50583-1/-2, DIN 18516-1.</span></p>
+                <p><span>Nachweis: Nachweis der zertifizierten Modulprüfungen (IEC 61215, IEC 61730, EN 50583-1/-2), dokumentierte Montage- und Demontageanleitung für den Einzelfeldtausch von außen sowie Schnittstellenspezifikation der Modulfeld-Aufnahme.</span></p>
+                <p><span>Länderspezifische Hinweise: DE (MVV TB / EN 50583): Bauaufsichtliche Verwendbarkeit der PV-Glaselemente für vertikale Fassadenanwendung oberhalb 4 m Einbauhöhe beachten. | CH (VKF / EN 50583): Nachweis der Hagelwiderstandsklasse und mechanischen Befestigungssicherheit für den Schweizer Markt. | AT (OIB RL 2 / EN 50583): Nachweis der mechanischen Sicherheit gegen Herabfallen von Glasteilen im Normal- und Brandfall. | UK (NBS / EN 50583): Nachweis der Wartbarkeit und sicheren Austauschbarkeit im Rahmen des Health and Safety File (CDM). | EU (EPBD Art. 10): Zukunftssichere Austauschbarkeit sichert die Erfüllung langfristiger Gebäude-Dekarbonisierungspfade ohne Fassadenabriss.</span></p>
+                  </Text>
+                </DetailTxt>
+                <OutlineText>
+                  <OutlTxt>
+                    <TextOutlTxt>
+                      <p><span>Herstellerunabhängige Modulfeld-Aufnahme und zerstörungsfreie Front-Austauschbarkeit (Aufnahme zertifizierter PV-Module verschiedener Hersteller; Einzelfeldtausch über 30 bis 50 Jahre)</span></p>
+                    </TextOutlTxt>
+                  </OutlTxt>
+                </OutlineText>
+              </CompleteText>
+            </Description>
+          </Item>
+          <Item ID="POS_01_05" RNoPart="05">
+            <Qty>1.000</Qty>
+            <QU>Psch</QU>
+            <Description>
+              <CompleteText>
+                <DetailTxt>
+                  <Text>
+                <p><span>Ausführung der gesamten DC-Verkabelung, Steckverbindungen, Strangführungen und Potentialausgleichsleiter innerhalb der vorgehängten hinterlüfteten Fassade unter strikter Trennung von brennbaren Baustoffen und unter Einhaltung geschützter Kabelführungszonen.</span></p>
+                <p><span>Die Gleichstrom-Leitungen sind mechanisch geschützt, zugentlastet, scheuerfrei und gegen Nagetier- sowie UV-Einwirkung dauerhaft gesichert zu verlegen, ohne den freien Querschnitt des Hinterlüftungsspalts unzulässig einzuengen.</span></p>
+                <p><span>Zur Beherrschung elektrischer Brandrisiken sind eine normgerechte Lichtbogenerkennung und -abschaltung sowie eine mit der örtlichen Feuerwehr abgestimmte Freischalteinrichtung nach DIN VDE 0100-712 (IEC 60364-7-712) sowie VDE-AR-E 2100-712 (bzw. dem jeweiligen nationalen Regelwerk) vorzusehen.</span></p>
+                <p><span>Steckverbinder sind ausschließlich typengleich und nach Herstellervorgabe des jeweiligen Steckverbinders zu verarbeiten; Mischverbindungen unterschiedlicher Steckverbinder-Fabrikate sind unzulässig.</span></p>
+                <p><span>Normenbezug: DIN VDE 0100-712, VDE-AR-E 2100-712, IEC 61730, EN 50583-1/-2.</span></p>
+                <p><span>Nachweis: Vorlage von Strangplänen, DC-Kabelführungsplänen, Nachweis der elektrischen Installation nach DIN VDE 0100-712 sowie der Lichtbogenschutz- und Freischaltfunktion nach VDE-AR-E 2100-712 und Feuerwehr-Übersichtsplan vor Inbetriebnahme.</span></p>
+                <p><span>Länderspezifische Hinweise: DE (DIN VDE 0100-712 / VDE-AR-E 2100-712): Normgerechte Maßnahmen zur Sicherstellung der elektrischen Sicherheit im Einsatzfall der Feuerwehr. | CH (VKF / NIN): Abstimmung mit VKF-Merkblatt Solaranlagen und Schweizer Niederspannungs-Installationsnorm (NIN). | AT (OVE / OIB RL 2): Ausführung der DC-Sicherheit und Feuerwehr-Abschaltung nach österreichischen elektrotechnischen Vorschriften. | UK (BS 7671 / BS 8414-2): Einhaltung der Anforderungen an DC-Schutz, Beschilderung und sichere Feuerwehr-Freischaltung. | EU (EPBD Art. 10): Sichere elektrische Gebäudeintegration einschließlich Schnittstelle zu Gebäudeautomation und Energiemanagement.</span></p>
+                  </Text>
+                </DetailTxt>
+                <OutlineText>
+                  <OutlTxt>
+                    <TextOutlTxt>
+                      <p><span>Elektrische Integration, Lichtbogenschutz und Brandschutz-Freischaltung (DC-Leitungsführung außerhalb brennbarer Schichten und normgerechte Feuerwehr-Freischaltung)</span></p>
+                    </TextOutlTxt>
+                  </OutlTxt>
+                </OutlineText>
+              </CompleteText>
+            </Description>
+          </Item>
+          <Item ID="POS_01_06" RNoPart="06">
+            <Qty>1000.000</Qty>
+            <QU>m2</QU>
+            <Description>
+              <CompleteText>
+                <DetailTxt>
+                  <Text>
+                <p><span>Auswahl und Ausführung der PV-Deckgläser mit reflexionsarmer bzw. satinierter oder strukturierter Oberfläche zur wirksamen Begrenzung gerichteter Sonnenreflexionen auf benachbarte Wohn- und Arbeitsräume, Verkehrswege sowie schützenswerte Nachbarbebauung.</span></p>
+                <p><span>Die optische Blendwirkung der geplanten Fassadenorientierungen und Neigungen ist im Rahmen einer projektspezifischen Blendanalyse gemäß den LAI-Hinweisen zur Messung, Beurteilung und Minderung von Lichtimmissionen zu bewerten.</span></p>
+                <p><span>Die vereinbarten optischen Kennwerte (Gerichteter Reflexionsgrad, Glanzgrad, Farbhomogenität innerhalb definierter Chargentoleranzen) sind anhand von Freigabemustern vor Serienfertigung verbindlich festzulegen.</span></p>
+                <p><span>Die gewählte Oberflächenstruktur muss eine dauerhafte Reinigungsfähigkeit und schmutzabweisende Selbstreinigungswirkung bei Regen unter realen Stadtbedingungen sicherstellen.</span></p>
+                <p><span>Normenbezug: LAI-Hinweise Lichtimmissionen, EN 50583-1/-2.</span></p>
+                <p><span>Nachweis: Vorlage eines projektspezifischen Blendgutachtens nach LAI-Hinweisen sowie Bemusterung und Freigabe von Original-Oberflächenmustern unter natürlichem Tageslicht.</span></p>
+                <p><span>Länderspezifische Hinweise: DE (LAI-Hinweise): Einhaltung der Richtwerte zur maximalen täglichen und jährlichen Blenddauer an schutzbedürftigen Nachbarobjekten. | CH (SIA / BAFU): Nachweis zur Vermeidung übermäßiger Blendung gegenüber Nachbarparzellen und Verkehrsachsen. | AT (OIB / ÖNORM): Projektspezifischer Nachweis der Blendfreiheit im Rahmen des örtlichen Bauverfahrens. | UK (Planning): Nachweis für kommunale Baugenehmigungsauflagen (Glint and Glare Assessment) bei innerstädtischen Fassaden. | EU (EPBD Art. 10): Architektonische Akzeptanz und städtebauliche Verträglichkeit als Voraussetzung für hohe Solarausschöpfung.</span></p>
+                  </Text>
+                </DetailTxt>
+                <OutlineText>
+                  <OutlTxt>
+                    <TextOutlTxt>
+                      <p><span>Blendgutachten- und Oberflächen-Anforderungen (Reflexionsbegrenzung) (Reflexionsarme PV-Glasoberflächen und Blendbewertung nach LAI-Hinweisen)</span></p>
+                    </TextOutlTxt>
+                  </OutlTxt>
+                </OutlineText>
+              </CompleteText>
+            </Description>
+          </Item>
+          <Item ID="POS_01_07" RNoPart="07">
+            <Qty>1.000</Qty>
+            <QU>Psch</QU>
+            <Description>
+              <CompleteText>
+                <DetailTxt>
+                  <Text>
+                <p><span>Erstellung einer vollständigen Lebenszyklus-, Wartungs- und Zirkularitätsdokumentation zur Unterstützung der Gebäudepflichten nach EPBD (EU) 2024/1275 Artikel 10 (Solarenergie in Gebäuden) sowie gängiger Gebäudezertifizierungen.</span></p>
+                <p><span>Die Dokumentation umfasst einen strukturierten Materialpass mit Massenanteilen der Hauptwerkstoffe (Aluminium, Edelstahl, Mineralwolle, PV-Laminat), Nachweis der schadstofffreien und sortenreinen Demontierbarkeit sowie Recyclingpfade am Nutzungsende.</span></p>
+                <p><span>Dauerhafte Verklebungen, die eine sortenreine Trennung von Unterkonstruktion und PV-Modulen verhindern, sind konstruktiv zu vermeiden; lösbare mechanische Verbindungen sind vorzuziehen.</span></p>
+                <p><span>Beizufügen ist ein verbindliches Wartungs-, Inspektions- und Ersatzteilkonzept für einen Betrachtungszeitraum von 30 bis 50 Jahren, das den herstellerunabhängigen Austausch einzelner Modulfelder beschreibt.</span></p>
+                <p><span>Normenbezug: EPBD (EU) 2024/1275 Article 10, EN 50583-1/-2.</span></p>
+                <p><span>Nachweis: Übergabe des digitalen Materialpasses, des Demontage- und Rückbaukonzepts sowie des 30-bis-50-Jahre-Wartungshandbuchs bei Abnahme.</span></p>
+                <p><span>Länderspezifische Hinweise: DE (GEG / DGNB / QNG): Strukturierter Datensatz für Gebäuderessourcenpass und Lebenszyklusbewertung. | CH (Minergie / SNBS): Nachweis der Grauen Energie, Langlebigkeit und rückbaubaren Fassadenkonstruktion. | AT (OIB / klimaaktiv): Unterstützung österreichischer Dekarbonisierungs- und Zirkularitätsnachweise. | UK (BREEAM / Whole-Life Carbon): Dokumentation für Whole-Life Carbon Assessment und zirkulaere Gebäudehuelle. | EU (EPBD Art. 10): Direkter Nachweis der Solarnutzung und langfristigen Austauschbarkeit für EU-konforme Neubauten und Sanierungen.</span></p>
+                  </Text>
+                </DetailTxt>
+                <OutlineText>
+                  <OutlTxt>
+                    <TextOutlTxt>
+                      <p><span>EPBD Artikel 10, Gebäudelebenszyklus- und Zirkularitätsdokumentation (Materialpass, sortenreine Demontierbarkeit und Wartungs- / Ersatzteilkonzept)</span></p>
+                    </TextOutlTxt>
+                  </OutlTxt>
+                </OutlineText>
+              </CompleteText>
+            </Description>
+          </Item>
+          <Item ID="POS_01_08" RNoPart="08">
+            <Qty>1.000</Qty>
+            <QU>Psch</QU>
+            <Description>
+              <CompleteText>
+                <DetailTxt>
+                  <Text>
+                <p><span>Erstellen, Koordinieren und Fortschreiben der vollständigen Vorprüfungs-, Werk-, Montage- und Genehmigungsdokumentation für die vorgehängte hinterlüftete PV-Fassade gemäß VOB/C DIN 18351.</span></p>
+                <p><span>Das Paket umfasst koordinierte Schnittstellenpläne zwischen Fassadenplanung, Tragwerksplanung, Bauphysik, Elektroplanung und Brandschutzkonzept einschließlich klarer Zuordnung aller erforderlichen Prüf- und Verwendbarkeitsnachweise.</span></p>
+                <p><span>Sofern für einzelne Systemkomponenten oder deren Kombination ein bauaufsichtlicher Verwendbarkeits- oder Anwendbarkeitsnachweis bzw. ein projektbezogenes Genehmigungsverfahren (z. B. Zustimmung im Einzelfall ZiE nach MBO § 20, vorhabenbezogene Bauartgenehmigung vBG nach MBO § 16a Abs. 2 Nr. 2 oder allgemeine Bauartgenehmigung aBG nach MBO § 16a Abs. 2 Nr. 1) erforderlich ist, sind sämtliche technischen Einreichungsunterlagen fristgerecht und prüffähig bereitzustellen.</span></p>
+                <p><span>Nach Fertigstellung ist eine vollständige Revisionsdokumentation (As-Built-Pläne, Fotodokumentation der verdeckten Brandschutzabschottungen im Hinterlüftungsspalt, Prüfprotokolle und Fachunternehmererklärung) zu übergeben.</span></p>
+                <p><span>Normenbezug: DIN 18516-1, VOB/C DIN 18351, MVV TB, DIN 4102-20, EN 1991-1-4.</span></p>
+                <p><span>Nachweis: Freigabe der vollständigen Werk- und Montageplanung vor Fertigungsbeginn sowie lückenlose As-Built-Revisionsdokumentation inklusive Fotodokumentation aller Abschottungen vor Schlussabnahme.</span></p>
+                <p><span>Länderspezifische Hinweise: DE (MVV TB): Prüffähige Fachunternehmer- und Schnittstellenunterlagen zur Übergabe an den bauvorlageberechtigten Entwurfsverfasser, Prüfingenieur (Statik) und Prüfsachverständigen für Brandschutz inkl. aBG/vBG/ZiE-Schnittstelle. | CH (VKF): Einreichfähige Unterlagen für die kantonale Brandschutzbehörde und QS-Verantwortliche Brandschutz (QSS2/QSS3). | AT (OIB RL 2): Koordinierte Nachweisführung für Baubehörde und Prüfstelle gemäß OIB-Richtlinie 2. | UK (Building Safety Act): Nachvollziehbarer Golden Thread Datensatz für Gateway 2 und Gateway 3 Einreichungen. | EU (EPBD Art. 10): Standardisierte digitale Übergabe für Gebäudeenergieausweis und Asset-Management.</span></p>
+                  </Text>
+                </DetailTxt>
+                <OutlineText>
+                  <OutlTxt>
+                    <TextOutlTxt>
+                      <p><span>Vorprüfungs-, Ausführungs- und Genehmigungsdokumentation (Schnittstellenpaket) (Vollständiges Nachweis- und Schnittstellenpaket für Statik, Bauphysik und Brandschutz)</span></p>
+                    </TextOutlTxt>
+                  </OutlTxt>
+                </OutlineText>
+              </CompleteText>
+            </Description>
+          </Item>
+            </Itemlist>
+          </BoQBody>
+        </BoQCtgy>
+      </BoQBody>
+    </BoQ>
+  </Award>
+</GAEB>
